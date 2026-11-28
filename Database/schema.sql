@@ -77,6 +77,7 @@ CREATE TABLE jobs (
     eligible_branch VARCHAR(100) NOT NULL DEFAULT 'All Branches',
     min_cgpa DECIMAL(3,2) NOT NULL DEFAULT 6.00,
     location VARCHAR(150) NOT NULL,
+    vacancies INT NOT NULL DEFAULT 5,
     deadline DATE NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_jobs_company
@@ -106,3 +107,8 @@ CREATE TABLE applications (
         ON DELETE CASCADE
         ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Performance & Query Optimization Indexes (Week 3)
+CREATE INDEX idx_jobs_deadline ON jobs(deadline);
+CREATE INDEX idx_applications_student ON applications(student_id);
+CREATE INDEX idx_applications_job ON applications(job_id);

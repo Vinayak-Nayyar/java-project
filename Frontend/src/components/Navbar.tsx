@@ -82,23 +82,41 @@ export const Navbar: React.FC = () => {
           <ul className="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
             <li className="nav-item">
               <Link
+                to="/explore-jobs"
+                className={`nav-link fw-semibold px-2 ${isActive('/explore-jobs') ? 'text-success fw-bold' : 'text-dark'}`}
+              >
+                🔍 Explore Jobs
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link
                 to="/student/jobs"
                 className={`nav-link fw-semibold px-2 ${isActive('/student/jobs') ? 'text-success fw-bold' : 'text-dark'}`}
               >
-                Browse Jobs
+                Campus Jobs
               </Link>
             </li>
 
             {/* Links for Students or Logged-out users */}
             {(!isAuthenticated || user?.role === 'STUDENT') && (
-              <li className="nav-item">
-                <Link
-                  to="/student/dashboard"
-                  className={`nav-link fw-semibold px-2 ${isActive('/student/dashboard') ? 'text-success fw-bold' : 'text-dark'}`}
-                >
-                  Student Portal
-                </Link>
-              </li>
+              <>
+                <li className="nav-item">
+                  <Link
+                    to="/student/dashboard"
+                    className={`nav-link fw-semibold px-2 ${isActive('/student/dashboard') ? 'text-success fw-bold' : 'text-dark'}`}
+                  >
+                    Student Portal
+                  </Link>
+                </li>
+                <li className="nav-item">
+                  <Link
+                    to="/student/applications"
+                    className={`nav-link fw-semibold px-2 ${isActive('/student/applications') ? 'text-success fw-bold' : 'text-dark'}`}
+                  >
+                    My Applications
+                  </Link>
+                </li>
+              </>
             )}
 
             {/* Links for Admins or Logged-out users */}
@@ -118,6 +136,14 @@ export const Navbar: React.FC = () => {
                     className={`nav-link fw-semibold px-2 ${isActive('/admin/companies') ? 'text-success fw-bold' : 'text-dark'}`}
                   >
                     Manage Companies
+                  </Link>
+                </li>
+                <li className="nav-item">
+                  <Link
+                    to="/admin/applicants"
+                    className={`nav-link fw-semibold px-2 ${isActive('/admin/applicants') ? 'text-success fw-bold' : 'text-dark'}`}
+                  >
+                    Review Applicants
                   </Link>
                 </li>
               </>

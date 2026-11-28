@@ -9,6 +9,7 @@ export interface Job {
   eligibleBranch: string;
   minCgpa: number;
   location: string;
+  vacancies?: number;
   deadline: string;
   createdAt?: string;
 }

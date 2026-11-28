@@ -56,3 +56,807 @@ Caused by: java.net.ConnectException: Connection refused: connect
 	at com.mysql.cj.protocol.a.NativeSocketConnection.connect(NativeSocketConnection.java:62)
 	... 11 more
 
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger initLogger
+INFO: [AppLogger] Logger successfully initialized. Writing events to app.log
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger info
+INFO: [DBConnection] Loaded JDBC properties and registered driver: com.mysql.cj.jdbc.Driver
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [UserDAO] Error checking email existence: test.student.1795874727976@nexus.edu
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.UserDAOImpl.emailExists(UserDAOImpl.java:65)
+	at com.nexus.placement.service.AuthService.register(AuthService.java:58)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:38)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [StudentDAO] Database error during save(Student)
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.StudentDAOImpl.save(StudentDAOImpl.java:132)
+	at com.nexus.placement.dao.StudentDAOImpl.save(StudentDAOImpl.java:16)
+	at com.nexus.placement.service.AuthService.register(AuthService.java:86)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:38)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [UserDAO] Error checking email existence: test.student.1795874727976@nexus.edu
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.UserDAOImpl.emailExists(UserDAOImpl.java:65)
+	at com.nexus.placement.service.AuthService.register(AuthService.java:58)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [StudentDAO] Database error during save(Student)
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.StudentDAOImpl.save(StudentDAOImpl.java:132)
+	at com.nexus.placement.dao.StudentDAOImpl.save(StudentDAOImpl.java:16)
+	at com.nexus.placement.service.AuthService.register(AuthService.java:86)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [UserDAO] Error looking up user by email: test.student.1795874727976@nexus.edu
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.UserDAOImpl.findByEmail(UserDAOImpl.java:44)
+	at com.nexus.placement.service.AuthService.login(AuthService.java:129)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:68)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger warning
+WARNING: [AuthService] Login failed: User not found for email test.student.1795874727976@nexus.edu
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [UserDAO] Error looking up user by email: test.student.1795874727976@nexus.edu
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.UserDAOImpl.findByEmail(UserDAOImpl.java:44)
+	at com.nexus.placement.service.AuthService.login(AuthService.java:129)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:79)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger warning
+WARNING: [AuthService] Login failed: User not found for email test.student.1795874727976@nexus.edu
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [JobDAO] Error in findAll() with company JOIN
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.JobDAOImpl.findAll(JobDAOImpl.java:70)
+	at com.nexus.placement.service.JobService.getAllJobs(JobService.java:31)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:90)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [StudentDAO] Error in findById(9)
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:83)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:16)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:47)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:133)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [StudentDAO] Error executing findByUserId(9)
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.StudentDAOImpl.findByUserId(StudentDAOImpl.java:106)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:50)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:133)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger warning
+WARNING: [ApplicationService] Application rejected: Student not found with ID 9
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [StudentDAO] Error in findById(5)
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:83)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:16)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:47)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:145)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [StudentDAO] Error executing findByUserId(5)
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.StudentDAOImpl.findByUserId(StudentDAOImpl.java:106)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:50)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:145)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger warning
+WARNING: [ApplicationService] Application rejected: Student not found with ID 5
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [ApplicationDAOImpl] Error in findById(1)
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.AbstractGenericDAO.findById(AbstractGenericDAO.java:57)
+	at com.nexus.placement.service.ApplicationService.updateStatus(ApplicationService.java:183)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:156)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger logConnectionFailure
+SEVERE: [DBConnection] Failed to establish database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root, Error=Access denied for user 'root'@'localhost' (using password: YES)
+Nov 28, 2026 7:35:28 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [ApplicationDAOImpl] Error in findById(1)
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ConnectionImpl.createNewIO(ConnectionImpl.java:815)
+	at com.mysql.cj.jdbc.ConnectionImpl.<init>(ConnectionImpl.java:438)
+	at com.mysql.cj.jdbc.ConnectionImpl.getInstance(ConnectionImpl.java:241)
+	at com.mysql.cj.jdbc.NonRegisteringDriver.connect(NonRegisteringDriver.java:189)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.nexus.placement.util.DBConnection.getConnection(DBConnection.java:55)
+	at com.nexus.placement.dao.AbstractGenericDAO.getConnection(AbstractGenericDAO.java:51)
+	at com.nexus.placement.dao.AbstractGenericDAO.findById(AbstractGenericDAO.java:57)
+	at com.nexus.placement.service.ApplicationService.updateStatus(ApplicationService.java:183)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:157)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 8:50:55 PM com.nexus.placement.util.AppLogger initLogger
+INFO: [AppLogger] Logger successfully initialized. Writing events to app.log
+Nov 28, 2026 8:50:55 PM com.nexus.placement.util.AppLogger info
+INFO: [DBConnection] Loaded JDBC properties and registered driver: com.mysql.cj.jdbc.Driver
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [StudentDAO] Rollback during save(Student)
+java.sql.SQLSyntaxErrorException: Unknown column 'college' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1054)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1003)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1312)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:988)
+	at com.nexus.placement.dao.StudentDAOImpl.save(StudentDAOImpl.java:170)
+	at com.nexus.placement.dao.StudentDAOImpl.save(StudentDAOImpl.java:1)
+	at com.nexus.placement.service.AuthService.register(AuthService.java:86)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:38)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [StudentDAO] Rollback during save(Student)
+java.sql.SQLSyntaxErrorException: Unknown column 'college' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1054)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdateInternal(ClientPreparedStatement.java:1003)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeLargeUpdate(ClientPreparedStatement.java:1312)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeUpdate(ClientPreparedStatement.java:988)
+	at com.nexus.placement.dao.StudentDAOImpl.save(StudentDAOImpl.java:170)
+	at com.nexus.placement.dao.StudentDAOImpl.save(StudentDAOImpl.java:1)
+	at com.nexus.placement.service.AuthService.register(AuthService.java:86)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:53)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger warning
+WARNING: [AuthService] Login failed: User not found for email test.student.1795879255688@nexus.edu
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger warning
+WARNING: [AuthService] Login failed: User not found for email test.student.1795879255688@nexus.edu
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger info
+INFO: [JobDAO] Retrieved 10 total jobs from database.
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [StudentDAO] Error in findById(9)
+java.sql.SQLSyntaxErrorException: Unknown column 's.college' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:87)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:1)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:47)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:133)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [StudentDAO] Error executing findByUserId(9)
+java.sql.SQLSyntaxErrorException: Unknown column 's.college' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
+	at com.nexus.placement.dao.StudentDAOImpl.findByUserId(StudentDAOImpl.java:110)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:50)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:133)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger warning
+WARNING: [ApplicationService] Application rejected: Student not found with ID 9
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [StudentDAO] Error in findById(5)
+java.sql.SQLSyntaxErrorException: Unknown column 's.college' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:87)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:1)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:47)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:145)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [StudentDAO] Error executing findByUserId(5)
+java.sql.SQLSyntaxErrorException: Unknown column 's.college' in 'field list'
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
+	at com.nexus.placement.dao.StudentDAOImpl.findByUserId(StudentDAOImpl.java:110)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:50)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:145)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger warning
+WARNING: [ApplicationService] Application rejected: Student not found with ID 5
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationDAOImpl] Retrieved entity with ID 1
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationDAO] Updated application ID 1 status to SHORTLISTED
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationService] Application 1 updated to SHORTLISTED
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationDAOImpl] Retrieved entity with ID 1
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationDAO] Updated application ID 1 status to REJECTED
+Nov 28, 2026 8:50:56 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationService] Application 1 updated to REJECTED
+Nov 28, 2026 8:52:15 PM com.nexus.placement.util.AppLogger initLogger
+INFO: [AppLogger] Logger successfully initialized. Writing events to app.log
+Nov 28, 2026 8:52:15 PM com.nexus.placement.util.AppLogger info
+INFO: [DBConnection] Loaded JDBC properties and registered driver: com.mysql.cj.jdbc.Driver
+Nov 28, 2026 8:52:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:15 PM com.nexus.placement.util.AppLogger info
+INFO: [StudentDAO] Created student successfully (StudentID: 11, UserID: 15)
+Nov 28, 2026 8:52:15 PM com.nexus.placement.util.AppLogger info
+INFO: [AuthService] Registered new student: test.student.1795879335167@nexus.edu (StudentID: 11)
+Nov 28, 2026 8:52:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:15 PM com.nexus.placement.util.AppLogger warning
+WARNING: [AuthService] Registration rejected: Duplicate email test.student.1795879335167@nexus.edu
+Nov 28, 2026 8:52:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:15 PM com.nexus.placement.util.AppLogger info
+INFO: [AuthService] Login successful for test.student.1795879335167@nexus.edu [Role: STUDENT]
+Nov 28, 2026 8:52:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [SkillDAO] Error getSkillsByStudentId for student 11
+java.sql.SQLSyntaxErrorException: Table 'placement_management.skills' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
+	at com.nexus.placement.dao.SkillDAOImpl.getSkillsByStudentId(SkillDAOImpl.java:41)
+	at com.nexus.placement.dao.StudentDAOImpl.findByUserId(StudentDAOImpl.java:113)
+	at com.nexus.placement.service.AuthService.login(AuthService.java:153)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:68)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger info
+INFO: [StudentDAO] Found student by userId 15 (Test Candidate)
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger warning
+WARNING: [AuthService] Login failed: Incorrect password for user test.student.1795879335167@nexus.edu
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger info
+INFO: [JobDAO] Retrieved 10 total jobs from database.
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [SkillDAO] Error getSkillsByStudentId for student 9
+java.sql.SQLSyntaxErrorException: Table 'placement_management.skills' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
+	at com.nexus.placement.dao.SkillDAOImpl.getSkillsByStudentId(SkillDAOImpl.java:41)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:90)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:1)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:47)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:133)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger info
+INFO: [StudentDAO] Found student by studentId 9 (Kabir Mehta)
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger warning
+WARNING: [ApplicationService] Application rejected: CGPA (6.95) below minimum required (8.00)
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [SkillDAO] Error getSkillsByStudentId for student 5
+java.sql.SQLSyntaxErrorException: Table 'placement_management.skills' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
+	at com.nexus.placement.dao.SkillDAOImpl.getSkillsByStudentId(SkillDAOImpl.java:41)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:90)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:1)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:47)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:145)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger info
+INFO: [StudentDAO] Found student by studentId 5 (Vikram Singh)
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger warning
+WARNING: [ApplicationService] Application rejected: Branch (Mechanical Engineering) not in eligible branches (CSE, IT)
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationDAOImpl] Retrieved entity with ID 1
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationDAO] Updated application ID 1 status to SHORTLISTED
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationService] Application 1 updated to SHORTLISTED
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationDAOImpl] Retrieved entity with ID 1
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationDAO] Updated application ID 1 status to REJECTED
+Nov 28, 2026 8:52:16 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationService] Application 1 updated to REJECTED
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger initLogger
+INFO: [AppLogger] Logger successfully initialized. Writing events to app.log
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger info
+INFO: [DBConnection] Loaded JDBC properties and registered driver: com.mysql.cj.jdbc.Driver
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger info
+INFO: [StudentDAO] Created student successfully (StudentID: 12, UserID: 16)
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger info
+INFO: [AuthService] Registered new student: test.student.1795881315023@nexus.edu (StudentID: 12)
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger warning
+WARNING: [AuthService] Registration rejected: Duplicate email test.student.1795881315023@nexus.edu
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger info
+INFO: [AuthService] Login successful for test.student.1795881315023@nexus.edu [Role: STUDENT]
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [SkillDAO] Error getSkillsByStudentId for student 12
+java.sql.SQLSyntaxErrorException: Table 'placement_management.skills' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
+	at com.nexus.placement.dao.SkillDAOImpl.getSkillsByStudentId(SkillDAOImpl.java:41)
+	at com.nexus.placement.dao.StudentDAOImpl.findByUserId(StudentDAOImpl.java:113)
+	at com.nexus.placement.service.AuthService.login(AuthService.java:153)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:68)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger info
+INFO: [StudentDAO] Found student by userId 16 (Test Candidate)
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger warning
+WARNING: [AuthService] Login failed: Incorrect password for user test.student.1795881315023@nexus.edu
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger info
+INFO: [JobDAO] Retrieved 10 total jobs from database.
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [SkillDAO] Error getSkillsByStudentId for student 9
+java.sql.SQLSyntaxErrorException: Table 'placement_management.skills' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
+	at com.nexus.placement.dao.SkillDAOImpl.getSkillsByStudentId(SkillDAOImpl.java:41)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:90)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:16)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:59)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:44)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:133)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger info
+INFO: [StudentDAO] Found student by studentId 9 (Kabir Mehta)
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger warning
+WARNING: [ApplicationService] Application rejected: CGPA (6.95) below minimum required (8.00)
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:15 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger severe
+SEVERE: [SkillDAO] Error getSkillsByStudentId for student 5
+java.sql.SQLSyntaxErrorException: Table 'placement_management.skills' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
+	at com.nexus.placement.dao.SkillDAOImpl.getSkillsByStudentId(SkillDAOImpl.java:41)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:90)
+	at com.nexus.placement.dao.StudentDAOImpl.findById(StudentDAOImpl.java:16)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:59)
+	at com.nexus.placement.service.ApplicationService.apply(ApplicationService.java:44)
+	at com.nexus.placement.service.Week3IntegrationTest.main(Week3IntegrationTest.java:145)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.executeMainMethod(AbstractExecJavaBase.java:478)
+	at org.codehaus.mojo.exec.ExecJavaMojo.executeMainMethod(ExecJavaMojo.java:142)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.doExecClassLoader(AbstractExecJavaBase.java:453)
+	at org.codehaus.mojo.exec.AbstractExecJavaBase.lambda$execute$0(AbstractExecJavaBase.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1516)
+
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger info
+INFO: [StudentDAO] Found student by studentId 5 (Vikram Singh)
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger warning
+WARNING: [ApplicationService] Application rejected: Branch (Mechanical Engineering) not in eligible branches (CSE, IT)
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationDAOImpl] Retrieved entity with ID 1
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationDAO] Updated application ID 1 status to SHORTLISTED
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationService] Application 1 updated to SHORTLISTED
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationDAOImpl] Retrieved entity with ID 1
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger logConnectionSuccess
+INFO: [DBConnection] Successfully established database connection. URL=jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true, User=root
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationDAO] Updated application ID 1 status to REJECTED
+Nov 28, 2026 9:25:16 PM com.nexus.placement.util.AppLogger info
+INFO: [ApplicationService] Application 1 updated to REJECTED

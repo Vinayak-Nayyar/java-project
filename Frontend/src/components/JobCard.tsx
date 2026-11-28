@@ -1,5 +1,6 @@
 import React from 'react';
 import { Job } from '../types/Job';
+import { formatDeadline } from './JobApplicationModal';
 
 interface JobCardProps {
   job: Job;
@@ -51,13 +52,16 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onApplyClick }) => {
             <span className="badge-pill-yellow">
               📚 {job.eligibleBranch}
             </span>
+            <span className="badge-pill-green" style={{ whiteSpace: 'nowrap' }}>
+              👥 {job.vacancies !== undefined ? job.vacancies : 5} Vacancies
+            </span>
           </div>
         </div>
 
         {/* Footer: Deadline and Action */}
         <div className="pt-3 border-top border-2 border-light d-flex justify-content-between align-items-center flex-wrap gap-2">
-          <div className="small text-muted">
-            <span className="fw-semibold">Deadline:</span> {job.deadline}
+          <div className="small text-muted" style={{ whiteSpace: 'nowrap' }}>
+            <span className="fw-semibold">Deadline:</span> {formatDeadline(job.deadline)}
           </div>
           <button
             className="nexus-btn-primary py-2 px-3 small flex-shrink-0"

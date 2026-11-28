@@ -3,10 +3,10 @@ package com.nexus.placement.model;
 import java.sql.Timestamp;
 
 /**
- * Abstract base class representing a generic user in the system.
+ * Class representing a generic user in the system.
  * Subclassed by specific roles such as Student.
  */
-public abstract class User {
+public class User {
     private int id;
     private String name;
     private String email;

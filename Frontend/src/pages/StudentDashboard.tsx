@@ -1,6 +1,10 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MOCK_APPLICATIONS, MOCK_JOBS } from '../services/mockData';
+import { applicationService } from '../services/applicationService';
+import { jobService } from '../services/jobService';
+import { Application } from '../types/Application';
+import { Job } from '../types/Job';
 import { StatCard } from '../components/StatCard';
 import { useAuth, DEFAULT_MOCK_STUDENT } from '../context/AuthContext';
 import { CareerIntelligenceSection } from '../components/career-intelligence/CareerIntelligenceSection';
@@ -10,10 +14,27 @@ export const StudentDashboard: React.FC = () => {
   // Authoritative student profile: uses active logged-in user if STUDENT, else default
   const currentStudent = (user && user.role === 'STUDENT') ? user : DEFAULT_MOCK_STUDENT;
 
-  const studentApplications = MOCK_APPLICATIONS.filter(
-    (app) => app.studentId === currentStudent.id || app.studentId === 1
+  const [studentApplications, setStudentApplications] = useState<Application[]>(() =>
+    MOCK_APPLICATIONS.filter((app) => app.studentId === currentStudent.id || app.studentId === 1)
   );
-  const recentJobs = MOCK_JOBS.slice(0, 3);
+  const [availableJobs, setAvailableJobs] = useState<Job[]>(MOCK_JOBS);
+
+  useEffect(() => {
+    const studentId = currentStudent.id || 3;
+    applicationService.getStudentApplications(studentId).then((apps) => {
+      if (apps && apps.length > 0) {
+        setStudentApplications(apps);
+      }
+    });
+
+    jobService.getJobs().then((jobs) => {
+      if (jobs && jobs.length > 0) {
+        setAvailableJobs(jobs);
+      }
+    });
+  }, [currentStudent.id]);
+
+  const recentJobs = availableJobs.slice(0, 3);
 
   const getStatusBadge = (status: string) => {
     switch (status) {

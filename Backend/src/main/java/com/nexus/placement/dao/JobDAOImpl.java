@@ -35,6 +35,11 @@ public class JobDAOImpl extends AbstractGenericDAO<Job, Integer> implements JobD
         job.setEligibleBranch(rs.getString("eligible_branch"));
         job.setMinCgpa(rs.getBigDecimal("min_cgpa"));
         job.setLocation(rs.getString("location"));
+        try {
+            job.setVacancies(rs.getInt("vacancies"));
+        } catch (SQLException ignored) {
+            job.setVacancies(1);
+        }
         job.setDeadline(rs.getDate("deadline"));
         job.setCreatedAt(rs.getTimestamp("created_at"));
 
@@ -52,7 +57,7 @@ public class JobDAOImpl extends AbstractGenericDAO<Job, Integer> implements JobD
 
     private static final String BASE_JOIN_QUERY =
             "SELECT j.id, j.company_id, j.title, j.description, j.job_type, j.salary_package, " +
-            "j.eligible_branch, j.min_cgpa, j.location, j.deadline, j.created_at, " +
+            "j.eligible_branch, j.min_cgpa, j.location, j.vacancies, j.deadline, j.created_at, " +
             "c.name AS company_name " +
             "FROM jobs j " +
             "LEFT JOIN companies c ON j.company_id = c.id ";
@@ -97,8 +102,8 @@ public class JobDAOImpl extends AbstractGenericDAO<Job, Integer> implements JobD
     @Override
     public Integer save(Job job) {
         String sql = "INSERT INTO jobs (company_id, title, description, job_type, salary_package, " +
-                     "eligible_branch, min_cgpa, location, deadline) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                     "eligible_branch, min_cgpa, location, vacancies, deadline) " +
+                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -111,7 +116,8 @@ public class JobDAOImpl extends AbstractGenericDAO<Job, Integer> implements JobD
             ps.setString(6, job.getEligibleBranch() != null ? job.getEligibleBranch() : "All Branches");
             ps.setBigDecimal(7, job.getMinCgpa() != null ? job.getMinCgpa() : new java.math.BigDecimal("6.00"));
             ps.setString(8, job.getLocation());
-            ps.setDate(9, job.getDeadline());
+            ps.setInt(9, job.getVacancies() > 0 ? job.getVacancies() : 1);
+            ps.setDate(10, job.getDeadline());
 
             int affected = ps.executeUpdate();
             if (affected > 0) {
@@ -134,7 +140,7 @@ public class JobDAOImpl extends AbstractGenericDAO<Job, Integer> implements JobD
     @Override
     public boolean update(Job job) {
         String sql = "UPDATE jobs SET company_id = ?, title = ?, description = ?, job_type = ?, " +
-                     "salary_package = ?, eligible_branch = ?, min_cgpa = ?, location = ?, deadline = ? " +
+                     "salary_package = ?, eligible_branch = ?, min_cgpa = ?, location = ?, vacancies = ?, deadline = ? " +
                      "WHERE id = ?";
 
         try (Connection conn = getConnection();
@@ -148,8 +154,9 @@ public class JobDAOImpl extends AbstractGenericDAO<Job, Integer> implements JobD
             ps.setString(6, job.getEligibleBranch());
             ps.setBigDecimal(7, job.getMinCgpa());
             ps.setString(8, job.getLocation());
-            ps.setDate(9, job.getDeadline());
-            ps.setInt(10, job.getId());
+            ps.setInt(9, job.getVacancies() > 0 ? job.getVacancies() : 1);
+            ps.setDate(10, job.getDeadline());
+            ps.setInt(11, job.getId());
 
             int affected = ps.executeUpdate();
             boolean success = affected > 0;

@@ -57,15 +57,19 @@ export const RegisterPage: React.FC = () => {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      await register({ name: fullName, email, role });
-      setFeedback('Registration successful! Welcome to NEXUS Placement Portal.');
-      setTimeout(() => {
-        if (role === 'ADMIN') {
-          navigate('/admin/dashboard');
-        } else {
-          navigate('/student/dashboard');
-        }
-      }, 700);
+      const res = await register({ name: fullName, email, password, role });
+      if (res && res.success === false) {
+        setErrors({ email: res.message || 'Registration failed.' });
+      } else {
+        setFeedback('Registration successful! Welcome to NEXUS Placement Portal.');
+        setTimeout(() => {
+          if (role === 'ADMIN') {
+            navigate('/admin/dashboard');
+          } else {
+            navigate('/student/dashboard');
+          }
+        }, 700);
+      }
     }
   };
 

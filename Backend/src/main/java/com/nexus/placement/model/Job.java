@@ -19,6 +19,7 @@ public class Job {
     private String eligibleBranch;
     private BigDecimal minCgpa;
     private String location;
+    private int vacancies = 1;
     private Date deadline;
     private Timestamp createdAt;
 
@@ -28,7 +29,7 @@ public class Job {
     // Full constructor
     public Job(int id, int companyId, String title, String description, String jobType,
                BigDecimal salaryPackage, String eligibleBranch, BigDecimal minCgpa,
-               String location, Date deadline, Timestamp createdAt) {
+               String location, int vacancies, Date deadline, Timestamp createdAt) {
         this.id = id;
         this.companyId = companyId;
         this.title = title;
@@ -38,8 +39,16 @@ public class Job {
         this.eligibleBranch = eligibleBranch;
         this.minCgpa = minCgpa;
         this.location = location;
+        this.vacancies = vacancies;
         this.deadline = deadline;
         this.createdAt = createdAt;
+    }
+
+    // Constructor without vacancies (defaults to 1 for backwards compatibility)
+    public Job(int id, int companyId, String title, String description, String jobType,
+               BigDecimal salaryPackage, String eligibleBranch, BigDecimal minCgpa,
+               String location, Date deadline, Timestamp createdAt) {
+        this(id, companyId, title, description, jobType, salaryPackage, eligibleBranch, minCgpa, location, 1, deadline, createdAt);
     }
 
     public int getId() {
@@ -120,6 +129,14 @@ public class Job {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public int getVacancies() {
+        return vacancies;
+    }
+
+    public void setVacancies(int vacancies) {
+        this.vacancies = vacancies;
     }
 
     public Date getDeadline() {

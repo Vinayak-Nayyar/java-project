@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents a student, extending the abstract User entity.
+ * Represents a student, extending the concrete User entity.
  * Maps to the students table joined with the users table.
  */
 public class Student extends User {
@@ -42,6 +42,68 @@ public class Student extends User {
         this.resumeUrl = resumeUrl;
     }
 
+    // Explicit User getters/setters to ensure immediate resolution in all IDEs and compilers
+    @Override
+    public int getId() {
+        return super.getId();
+    }
+
+    @Override
+    public void setId(int id) {
+        super.setId(id);
+    }
+
+    @Override
+    public String getName() {
+        return super.getName();
+    }
+
+    @Override
+    public void setName(String name) {
+        super.setName(name);
+    }
+
+    @Override
+    public String getEmail() {
+        return super.getEmail();
+    }
+
+    @Override
+    public void setEmail(String email) {
+        super.setEmail(email);
+    }
+
+    @Override
+    public String getPassword() {
+        return super.getPassword();
+    }
+
+    @Override
+    public void setPassword(String password) {
+        super.setPassword(password);
+    }
+
+    @Override
+    public String getRole() {
+        return super.getRole();
+    }
+
+    @Override
+    public void setRole(String role) {
+        super.setRole(role);
+    }
+
+    @Override
+    public Timestamp getCreatedAt() {
+        return super.getCreatedAt();
+    }
+
+    @Override
+    public void setCreatedAt(Timestamp createdAt) {
+        super.setCreatedAt(createdAt);
+    }
+
+    // Student specific getters and setters
     public int getStudentId() {
         return studentId;
     }

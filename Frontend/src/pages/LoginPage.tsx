@@ -42,15 +42,19 @@ export const LoginPage: React.FC = () => {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      await login(email);
-      setFeedback('Validation successful! Logging you into your NEXUS account...');
-      setTimeout(() => {
-        if (email.toLowerCase().includes('admin')) {
-          navigate('/admin/dashboard');
-        } else {
-          navigate('/student/dashboard');
-        }
-      }, 600);
+      const res = await login(email, password);
+      if (res.success) {
+        setFeedback(res.message || 'Validation successful! Logging you into your NEXUS account...');
+        setTimeout(() => {
+          if (email.toLowerCase().includes('admin')) {
+            navigate('/admin/dashboard');
+          } else {
+            navigate('/student/dashboard');
+          }
+        }, 600);
+      } else {
+        setErrors({ email: res.message || 'Invalid email or password.' });
+      }
     }
   };
 

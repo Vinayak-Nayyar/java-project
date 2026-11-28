@@ -53,17 +53,17 @@ INSERT INTO companies (id, name, industry, location, website, contact_email, des
 -- ------------------------------------------------------------
 -- 4. Insert 10 Job Postings
 -- ------------------------------------------------------------
-INSERT INTO jobs (id, company_id, title, description, job_type, salary_package, eligible_branch, min_cgpa, location, deadline) VALUES
-(1, 1, 'Associate Cloud Engineer', 'Design and deploy scalable containerized microservices on AWS and GCP.', 'Full-time', 14.50, 'CSE, IT, ECE', 7.50, 'Bengaluru', '2026-12-15'),
-(2, 1, 'DevOps Platform Trainee', 'Automate CI/CD pipelines, Kubernetes cluster provisioning, and infrastructure monitoring.', 'Full-time', 12.00, 'CSE, IT', 7.00, 'Remote', '2026-12-20'),
-(3, 2, 'AI/ML Research Engineer', 'Train foundational vision and natural language models; build real-time inference engines.', 'Full-time', 22.00, 'CSE, IT, ECE', 8.50, 'Hyderabad', '2026-12-10'),
-(4, 2, 'Computer Vision Intern', 'Develop edge-AI perception algorithms for robotic sensor fusion and obstacle detection.', 'Internship', 6.00, 'All Branches', 7.00, 'Hyderabad', '2026-12-05'),
-(5, 3, 'Backend Java Developer', 'Architect secure high-throughput transaction processing pipelines using Spring Boot and Kafka.', 'Full-time', 16.00, 'CSE, IT', 8.00, 'Mumbai', '2026-12-18'),
-(6, 3, 'Security Analyst Trainee', 'Perform vulnerability assessments, threat modeling, and secure code reviews for banking APIs.', 'Full-time', 11.50, 'CSE, IT, ECE', 7.50, 'Mumbai', '2026-12-22'),
-(7, 4, 'Full Stack Web Developer', 'Build accessible healthcare provider portals using React, TypeScript, and REST web services.', 'Full-time', 13.00, 'CSE, IT', 7.00, 'Pune', '2026-12-25'),
-(8, 4, 'Data Analyst - Healthcare', 'Analyze clinical cohort trends, build dashboards, and optimize clinical workflow models.', 'Full-time', 9.50, 'All Branches', 6.50, 'Remote', '2026-12-30'),
-(9, 5, 'Embedded Firmware Engineer', 'Program ARM microcontrollers, CAN bus communications, and battery management systems.', 'Full-time', 15.00, 'ECE, EEE, MECH', 7.20, 'Chennai', '2026-12-12'),
-(10, 5, 'IoT Systems Specialist', 'Implement telemetry data collection from vehicle fleet to cloud event streams.', 'Full-time', 10.50, 'ECE, EEE, CSE, IT', 6.80, 'Chennai', '2026-12-28');
+INSERT INTO jobs (id, company_id, title, description, job_type, salary_package, eligible_branch, min_cgpa, location, vacancies, deadline) VALUES
+(1, 1, 'Associate Cloud Engineer', 'Design and deploy scalable containerized microservices on AWS and GCP.', 'Full-time', 14.50, 'CSE, IT, ECE', 7.50, 'Bengaluru', 5, '2026-12-15'),
+(2, 1, 'DevOps Platform Trainee', 'Automate CI/CD pipelines, Kubernetes cluster provisioning, and infrastructure monitoring.', 'Full-time', 12.00, 'CSE, IT', 7.00, 'Remote', 3, '2026-12-20'),
+(3, 2, 'AI/ML Research Engineer', 'Train foundational vision and natural language models; build real-time inference engines.', 'Full-time', 22.00, 'CSE, IT, ECE', 8.50, 'Hyderabad', 2, '2026-12-10'),
+(4, 2, 'Computer Vision Intern', 'Develop edge-AI perception algorithms for robotic sensor fusion and obstacle detection.', 'Internship', 6.00, 'All Branches', 7.00, 'Hyderabad', 4, '2026-12-05'),
+(5, 3, 'Backend Java Developer', 'Architect secure high-throughput transaction processing pipelines using Spring Boot and Kafka.', 'Full-time', 16.00, 'CSE, IT', 8.00, 'Mumbai', 4, '2026-12-18'),
+(6, 3, 'Security Analyst Trainee', 'Perform vulnerability assessments, threat modeling, and secure code reviews for banking APIs.', 'Full-time', 11.50, 'CSE, IT, ECE', 7.50, 'Mumbai', 3, '2026-12-22'),
+(7, 4, 'Full Stack Web Developer', 'Build accessible healthcare provider portals using React, TypeScript, and REST web services.', 'Full-time', 13.00, 'CSE, IT', 7.00, 'Pune', 5, '2026-12-25'),
+(8, 4, 'Data Analyst - Healthcare', 'Analyze clinical cohort trends, build dashboards, and optimize clinical workflow models.', 'Full-time', 9.50, 'All Branches', 6.50, 'Remote', 2, '2026-12-30'),
+(9, 5, 'Embedded Firmware Engineer', 'Program ARM microcontrollers, CAN bus communications, and battery management systems.', 'Full-time', 15.00, 'ECE, EEE, MECH', 7.20, 'Chennai', 3, '2026-12-12'),
+(10, 5, 'IoT Systems Specialist', 'Implement telemetry data collection from vehicle fleet to cloud event streams.', 'Full-time', 10.50, 'ECE, EEE, CSE, IT', 6.80, 'Chennai', 4, '2026-12-28');
 
 -- ------------------------------------------------------------
 -- 5. Insert 15 Job Applications (No duplicates per student-job)

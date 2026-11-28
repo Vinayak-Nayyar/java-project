@@ -1,5 +1,6 @@
 import { api, ApiError } from './api';
 import { Job } from '../types/Job';
+import { NaukriJob, NaukriJobPageResponse, JobFilterOptions } from '../types/NaukriJob';
 import { MOCK_JOBS } from './mockData';
 
 export interface JobFilterParams {
@@ -7,23 +8,58 @@ export interface JobFilterParams {
   search?: string;
   branch?: string;
   category?: string;
+  location?: string;
+  experience?: string;
+  roleCategory?: string;
+  page?: number;
+  size?: number;
+  sortBy?: string;
+  filterExpired?: boolean;
+  source?: string;
 }
 
 export const jobService = {
   /**
-   * Retrieves all jobs from Spring Boot MySQL backend, applying search and branch filters.
-   * Gracefully falls back to mock data if backend connection fails.
+   * Retrieves paginated job records from Spring Boot MySQL backend.
+   * Calls GET /api/jobs.
+   */
+  async getNaukriJobs(filters?: JobFilterParams): Promise<NaukriJobPageResponse> {
+    const data = await api.get<NaukriJobPageResponse>('/jobs', { params: filters });
+    return data;
+  },
+
+  /**
+   * Retrieves single job details by unique ID (Naukri uniq_id).
+   * Calls GET /api/jobs/{uniqId}.
+   */
+  async getNaukriJobById(uniqId: string): Promise<NaukriJob> {
+    return await api.get<NaukriJob>(`/jobs/${uniqId}`);
+  },
+
+  /**
+   * Retrieves distinct filter options (locations, role categories, experiences) from the database.
+   * Calls GET /api/jobs/filters.
+   */
+  async getJobFilterOptions(): Promise<JobFilterOptions> {
+    return await api.get<JobFilterOptions>('/jobs/filters');
+  },
+
+  /**
+   * Retrieves campus placement jobs from Spring Boot MySQL backend.
+   * Calls GET /api/jobs?source=campus.
    */
   async getJobs(filters?: JobFilterParams): Promise<Job[]> {
     try {
-      const data = await api.get<Job[]>('/jobs', { params: filters });
+      const data = await api.get<any>('/jobs', { params: { ...filters, source: 'campus' } });
       if (Array.isArray(data)) {
         return data;
+      }
+      if (data && Array.isArray(data.jobs)) {
+        return data.jobs;
       }
       return [];
     } catch (err) {
       console.warn('[jobService] Backend unavailable, filtering cached mock jobs:', err);
-      // Fallback local filtering
       let jobs = [...MOCK_JOBS];
       if (filters?.search) {
         const q = filters.search.toLowerCase();
@@ -52,7 +88,7 @@ export const jobService = {
   },
 
   /**
-   * Retrieves single job details by ID.
+   * Retrieves single campus job details by numeric ID.
    */
   async getJobById(id: number): Promise<Job> {
     try {
@@ -101,6 +137,20 @@ export const jobService = {
         return false;
       }
       throw err;
+    }
+  },
+
+  /**
+   * Retrieves jobs for which the student satisfies the eligibility criteria.
+   * Calls GET /api/jobs/eligible/{studentId}.
+   */
+  async getEligibleJobs(studentId: number): Promise<Job[]> {
+    try {
+      const data = await api.get<Job[]>(`/jobs/eligible/${studentId}`);
+      return Array.isArray(data) ? data : [];
+    } catch (err) {
+      console.warn('[jobService] Failed to load eligible jobs from backend:', err);
+      return MOCK_JOBS.filter((j) => j.minCgpa <= 8.5);
     }
   }
 };

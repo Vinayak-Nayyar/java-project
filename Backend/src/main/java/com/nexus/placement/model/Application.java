@@ -14,6 +14,16 @@ public class Application {
     private String status; // "APPLIED", "SHORTLISTED", "REJECTED", "ACCEPTED"
     private String remarks;
 
+    // Supplementary display fields populated via JOIN queries
+    private String jobTitle;
+    private String companyName;
+    private java.math.BigDecimal salaryPackage;
+    private String studentName;
+    private String studentEmail;
+    private java.math.BigDecimal studentCgpa;
+    private String studentBranch;
+    private String studentRollNumber;
+
     public Application() {
     }
 
@@ -81,6 +91,70 @@ public class Application {
 
     public void setRemarks(String remarks) {
         this.remarks = remarks;
+    }
+
+    public String getJobTitle() {
+        return jobTitle;
+    }
+
+    public void setJobTitle(String jobTitle) {
+        this.jobTitle = jobTitle;
+    }
+
+    public String getCompanyName() {
+        return companyName;
+    }
+
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
+    }
+
+    public java.math.BigDecimal getSalaryPackage() {
+        return salaryPackage;
+    }
+
+    public void setSalaryPackage(java.math.BigDecimal salaryPackage) {
+        this.salaryPackage = salaryPackage;
+    }
+
+    public String getStudentName() {
+        return studentName;
+    }
+
+    public void setStudentName(String studentName) {
+        this.studentName = studentName;
+    }
+
+    public String getStudentEmail() {
+        return studentEmail;
+    }
+
+    public void setStudentEmail(String studentEmail) {
+        this.studentEmail = studentEmail;
+    }
+
+    public java.math.BigDecimal getStudentCgpa() {
+        return studentCgpa;
+    }
+
+    public void setStudentCgpa(java.math.BigDecimal studentCgpa) {
+        this.studentCgpa = studentCgpa;
+    }
+
+    public String getStudentBranch() {
+        return studentBranch;
+    }
+
+    public void setStudentBranch(String studentBranch) {
+        this.studentBranch = studentBranch;
+    }
+
+    public String getStudentRollNumber() {
+        return studentRollNumber;
+    }
+
+    public void setStudentRollNumber(String studentRollNumber) {
+        this.studentRollNumber = studentRollNumber;
     }
 
     @Override

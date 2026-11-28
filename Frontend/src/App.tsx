@@ -6,8 +6,11 @@ import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { StudentDashboard } from './pages/StudentDashboard';
 import { BrowseJobsPage } from './pages/BrowseJobsPage';
+import { ExploreJobsPage } from './pages/ExploreJobsPage';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { ManageCompaniesPage } from './pages/ManageCompaniesPage';
+import { MyApplicationsPage } from './pages/MyApplicationsPage';
+import { AdminApplicantsPage } from './pages/AdminApplicantsPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
@@ -18,22 +21,34 @@ export const App: React.FC = () => {
 
       <main className="flex-grow-1">
         <Routes>
-          {/* Default redirect to Browse Jobs */}
-          <Route path="/" element={<Navigate to="/student/jobs" replace />} />
+          {/* Default redirect to Explore Jobs */}
+          <Route path="/" element={<Navigate to="/explore-jobs" replace />} />
+
+          {/* Dedicated Explore Jobs Page (30,000+ Naukri MySQL dataset) */}
+          <Route path="/explore-jobs" element={<ExploreJobsPage />} />
+          <Route path="/explore" element={<ExploreJobsPage />} />
 
           {/* Public Authentication Pages */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
 
-          {/* Public / Student Vacancy Browsing */}
+          {/* Campus Placement Opportunities */}
           <Route path="/student/jobs" element={<BrowseJobsPage />} />
 
-          {/* Protected Student Portal */}
+          {/* Protected Student Portal & Applications */}
           <Route
             path="/student/dashboard"
             element={
               <ProtectedRoute allowedRoles={['STUDENT']}>
                 <StudentDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/student/applications"
+            element={
+              <ProtectedRoute allowedRoles={['STUDENT']}>
+                <MyApplicationsPage />
               </ProtectedRoute>
             }
           />
@@ -48,7 +63,7 @@ export const App: React.FC = () => {
             }
           />
 
-          {/* Protected Admin Portal */}
+          {/* Protected Admin Portal & Management */}
           <Route
             path="/admin/dashboard"
             element={
@@ -65,9 +80,17 @@ export const App: React.FC = () => {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/admin/applicants"
+            element={
+              <ProtectedRoute allowedRoles={['ADMIN']}>
+                <AdminApplicantsPage />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Fallback route */}
-          <Route path="*" element={<Navigate to="/student/jobs" replace />} />
+          <Route path="*" element={<Navigate to="/explore-jobs" replace />} />
         </Routes>
       </main>
 

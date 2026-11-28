@@ -13,8 +13,18 @@ interface EmailChangeRequestResult {
 interface AuthContextType {
   user: AuthUser | null;
   isAuthenticated: boolean;
-  login: (email: string, role?: UserRole) => Promise<{ success: boolean; message?: string }>;
-  register: (data: { name: string; email: string; role: UserRole; phone?: string }) => Promise<{ success: boolean }>;
+  login: (email: string, password?: string, role?: UserRole) => Promise<{ success: boolean; message?: string }>;
+  register: (data: {
+    name: string;
+    email: string;
+    password?: string;
+    role: UserRole;
+    phone?: string;
+    branch?: string;
+    cgpa?: number;
+    graduationYear?: number;
+    rollNumber?: string;
+  }) => Promise<{ success: boolean; message?: string }>;
   updateProfile: (data: Partial<AuthUser>) => Promise<{ success: boolean; message?: string }>;
   requestEmailChange: (newEmail: string) => Promise<EmailChangeRequestResult>;
   verifyEmailChange: (newEmail: string, otpCode: string) => Promise<{ success: boolean; message: string }>;
@@ -26,6 +36,7 @@ const STORAGE_KEY = 'nexus_auth_user';
 // Pre-configured mock student profile matching Database & sample data
 export const DEFAULT_MOCK_STUDENT: AuthUser = {
   id: 3,
+  studentId: 1,
   name: 'Aarav Sharma',
   email: 'aarav.sharma@nexus.edu',
   role: 'STUDENT',
@@ -84,10 +95,51 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [user]);
 
-  const login = async (email: string, chosenRole?: UserRole): Promise<{ success: boolean; message?: string }> => {
+  const login = async (
+    email: string,
+    password?: string,
+    chosenRole?: UserRole
+  ): Promise<{ success: boolean; message?: string }> => {
     const normalizedEmail = email.trim().toLowerCase();
-    const isAdmin = chosenRole === 'ADMIN' || normalizedEmail.includes('admin');
 
+    // 1. Attempt real Spring Boot BCrypt backend authentication
+    if (password) {
+      try {
+        const resp = await fetch(`${API_BASE_URL}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: normalizedEmail, password })
+        });
+
+        const data = await resp.json();
+        if (resp.ok && data.success && data.user) {
+          const authUser: AuthUser = {
+            id: data.user.id,
+            name: data.user.name,
+            email: data.user.email,
+            role: data.user.role as UserRole,
+            phone: data.user.phone,
+            location: data.user.location,
+            college: data.user.college,
+            degree: data.user.degree,
+            rollNumber: data.user.rollNumber,
+            branch: data.user.branch,
+            graduationYear: data.user.graduationYear,
+            cgpa: data.user.cgpa,
+            skills: data.user.skills || []
+          };
+          setUser(authUser);
+          return { success: true, message: data.message || 'Login successful.' };
+        } else if (!resp.ok) {
+          return { success: false, message: data.message || 'Invalid email or password.' };
+        }
+      } catch (err) {
+        console.warn('[AuthContext] Backend auth unavailable, falling back to local session:', err);
+      }
+    }
+
+    // 2. Resilient demo / mock fallback if backend is offline
+    const isAdmin = chosenRole === 'ADMIN' || normalizedEmail.includes('admin');
     let authenticatedUser: AuthUser;
 
     if (isAdmin) {
@@ -104,7 +156,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       };
     }
 
-    // Check if we have persistent customized profile in storage for this email
     try {
       const stored = localStorage.getItem(`profile_${authenticatedUser.email}`);
       if (stored) {
@@ -118,7 +169,60 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { success: true };
   };
 
-  const register = async (data: { name: string; email: string; role: UserRole; phone?: string }) => {
+  const register = async (data: {
+    name: string;
+    email: string;
+    password?: string;
+    role: UserRole;
+    phone?: string;
+    branch?: string;
+    cgpa?: number;
+    graduationYear?: number;
+    rollNumber?: string;
+  }): Promise<{ success: boolean; message?: string }> => {
+    // 1. Attempt real Spring Boot registration with BCrypt hashing
+    if (data.password) {
+      try {
+        const resp = await fetch(`${API_BASE_URL}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: data.name,
+            email: data.email,
+            password: data.password,
+            role: data.role,
+            phone: data.phone,
+            branch: data.branch,
+            cgpa: data.cgpa,
+            graduationYear: data.graduationYear,
+            rollNumber: data.rollNumber
+          })
+        });
+
+        const resData = await resp.json();
+        if (resp.ok && resData.success && resData.user) {
+          const newUser: AuthUser = {
+            id: resData.user.id,
+            name: resData.user.name,
+            email: resData.user.email,
+            role: resData.user.role as UserRole,
+            phone: resData.user.phone || data.phone,
+            branch: resData.user.branch || data.branch,
+            cgpa: resData.user.cgpa || data.cgpa,
+            graduationYear: resData.user.graduationYear || data.graduationYear,
+            rollNumber: resData.user.rollNumber || data.rollNumber
+          };
+          setUser(newUser);
+          return { success: true, message: resData.message || 'Registration successful.' };
+        } else if (!resp.ok) {
+          return { success: false, message: resData.message || 'Registration failed.' };
+        }
+      } catch (err) {
+        console.warn('[AuthContext] Backend register unavailable, falling back to local simulation:', err);
+      }
+    }
+
+    // 2. Fallback local creation
     const newUser: AuthUser = data.role === 'ADMIN'
       ? {
           ...DEFAULT_MOCK_ADMIN,

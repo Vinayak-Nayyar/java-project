@@ -10,6 +10,7 @@ export interface AuthUser {
   location?: string;
 
   // Student specific academic & resume data
+  studentId?: number;
   college?: string;
   degree?: string;
   rollNumber?: string;

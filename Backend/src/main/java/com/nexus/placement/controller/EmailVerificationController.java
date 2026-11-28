@@ -80,6 +80,34 @@ public class EmailVerificationController {
 
             return ResponseEntity.badRequest().body(resp);
         }
+        // Check whether new email is null or empty
+        if (newEmail == null || newEmail.trim().isEmpty()) {
+
+            resp.put("status", "ERROR");
+            resp.put("message", "New email cannot be empty.");
+
+            return ResponseEntity.badRequest().body(resp);
+        }
+
+        // Validate institutional email
+        if (!isValidInstitutionalEmail(newEmail)) {
+
+            resp.put("status", "ERROR");
+            resp.put("message",
+                    "Please enter a valid institutional email address.");
+
+            return ResponseEntity.badRequest().body(resp);
+        }
+
+        // New email must differ from current email
+        if (newEmail.equalsIgnoreCase(currentEmail)) {
+
+            resp.put("status", "ERROR");
+            resp.put("message",
+                    "New email must be different from your current registered email.");
+
+            return ResponseEntity.badRequest().body(resp);
+        }
 
         // New email must differ from current email
         if (newEmail.equalsIgnoreCase(currentEmail)) {
