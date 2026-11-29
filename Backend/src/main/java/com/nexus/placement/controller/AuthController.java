@@ -14,7 +14,6 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "*")
 public class AuthController {
     private final AuthService authService = new AuthService();
 
@@ -45,7 +44,8 @@ public class AuthController {
             } catch (Exception ignored) {}
         }
 
-        Map<String, Object> result = authService.register(name, email, password, role, phone, branch, cgpa, gradYear, rollNumber);
+        Map<String, Object> result = authService.register(name, email, password, role, phone, branch, cgpa, gradYear, rollNumber,
+                request.get("inviteCode") != null ? request.get("inviteCode").toString() : null);
 
         if (Boolean.TRUE.equals(result.get("success"))) {
             return ResponseEntity.status(HttpStatus.CREATED).body(result);

@@ -1,0 +1,32 @@
+# secrets and local config
+.env
+*.env
+!.env.example
+Backend/src/main/resources/application-local.properties
+
+# logs and locks
+*.log
+*.lck
+
+# python
+__pycache__/
+*.pyc
+
+# local DB dumps
+Database/backups/
+
+# build output / deps
+target/
+node_modules/
+dist/
+
+# bundled tooling (use a system Maven instead)
+tools/
+
+# uploads
+Backend/uploads/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.nexus.desktop.controller.JobController"
+      stylesheets="@styles.css">
+
+    <padding>
+        <Insets top="24" right="28" bottom="24" left="28"/>
+    </padding>
+
+    <!-- Header Section -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Campus Placement Drives" styleClass="page-title"/>
+            <Label text="Manage institutional recruitment drives, eligibility rules, and CTC packages."
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="＋ Post New Drive" onAction="#handleAddDrive" styleClass="btn-accent"/>
+            <Button text="📄 View Details" onAction="#handleViewDetails" styleClass="btn-secondary"/>
+            <Button text="🗑 Delete Drive" onAction="#handleDeleteDrive" styleClass="btn-danger"/>
+            <Button text="📥 Export CSV" onAction="#handleExportCsv" styleClass="btn-secondary"/>
+            <Button text="🔄 Refresh" onAction="#loadJobs" styleClass="btn-primary"/>
+        </HBox>
+    </HBox>
+
+    <!-- Filter Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card" style="-fx-padding: 12 16 12 16;">
+        <HBox fx:id="searchContainer" alignment="CENTER_LEFT" spacing="8" HBox.hgrow="ALWAYS"/>
+
+        <ComboBox fx:id="categoryFilterCombo" prefWidth="150" promptText="Employment Type"/>
+        <ComboBox fx:id="statusFilterCombo" prefWidth="140" promptText="Drive Status"/>
+
+        <ProgressIndicator fx:id="loadingIndicator" prefWidth="18" prefHeight="18"/>
+        <Label fx:id="countLabel" text="Loading drives..." style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+    </HBox>
+
+    <!-- Table Section -->
+    <TableView fx:id="jobsTable" VBox.vgrow="ALWAYS" prefHeight="420">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colCompany" text="Company" prefWidth="160"/>
+            <TableColumn fx:id="colTitle" text="Designation" prefWidth="180"/>
+            <TableColumn fx:id="colCategory" text="Type" prefWidth="90"/>
+            <TableColumn fx:id="colLocation" text="Location" prefWidth="110"/>
+            <TableColumn fx:id="colPackage" text="CTC (LPA)" prefWidth="85"/>
+            <TableColumn fx:id="colMinCgpa" text="Min CGPA" prefWidth="75"/>
+            <TableColumn fx:id="colBranches" text="Eligible Branches" prefWidth="120"/>
+            <TableColumn fx:id="colVacancies" text="Slots" prefWidth="55"/>
+            <TableColumn fx:id="colDeadline" text="Deadline" prefWidth="95"/>
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="80"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>

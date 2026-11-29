@@ -24,4 +24,9 @@ public class WebConfig implements WebMvcConfigurer {
                 .allowedHeaders("*");
 
     }
+
+    @Override
+    public void addInterceptors(@NonNull org.springframework.web.servlet.config.annotation.InterceptorRegistry registry) {
+        registry.addInterceptor(new com.nexus.placement.security.AuthInterceptor()).addPathPatterns("/api/**");
+    }
 }

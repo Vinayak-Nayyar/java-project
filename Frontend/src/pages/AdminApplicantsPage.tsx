@@ -200,7 +200,7 @@ export const AdminApplicantsPage: React.FC = () => {
             <div className="spinner-border text-success mb-2" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
-            <div className="text-muted small">Loading applicant records from MySQL database...</div>
+            <div className="text-muted small">Loading applicant records...</div>
           </div>
         ) : applicants.length > 0 ? (
           <div className="table-responsive">

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.nexus.desktop.controller.ApplicationManagementController"
+      stylesheets="@../css/main.css, @../css/forms.css, @../css/tables.css, @../css/components.css">
+
+    <padding>
+        <Insets top="24" right="28" bottom="24" left="28"/>
+    </padding>
+
+    <!-- Header Section -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Application Review &amp; Stage Pipeline" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+            <Label text="Review submitted candidate dossiers, verify academic cut-offs, and advance recruitment stages."
+                   style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="✓ Shortlist" onAction="#handleShortlist" styleClass="btn-accent"/>
+            <Button text="★ Accept / Placed" onAction="#handleAccept" styleClass="btn-primary"/>
+            <Button text="✕ Reject" onAction="#handleReject" styleClass="btn-danger"/>
+            <Button text="📄 Full Dossier" onAction="#handleViewDetails" styleClass="btn-secondary"/>
+            <Button text="📥 Export CSV" onAction="#handleExportCsv" styleClass="btn-secondary"/>
+        </HBox>
+    </HBox>
+
+    <!-- Filter Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="card" style="-fx-padding: 12 16 12 16;">
+        <ComboBox fx:id="jobSelectorCombo" prefWidth="230" promptText="Select Placement Drive"/>
+        <TextField fx:id="searchField" promptText="Search candidate name, roll, email, or role..." HBox.hgrow="ALWAYS" prefHeight="36"/>
+
+        <ComboBox fx:id="branchFilterCombo" prefWidth="180" promptText="Filter by Branch"/>
+        <ComboBox fx:id="statusFilterCombo" prefWidth="150" promptText="Filter by Status"/>
+
+        <ProgressIndicator fx:id="loadingIndicator" prefWidth="18" prefHeight="18"/>
+        <Label fx:id="countLabel" text="Loading applicants..." style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="applicantsTable" VBox.vgrow="ALWAYS" prefHeight="450">
+        <columns>
+            <TableColumn fx:id="colId" text="App ID" prefWidth="60"/>
+            <TableColumn fx:id="colStudent" text="Candidate Name" prefWidth="150"/>
+            <TableColumn fx:id="colRoll" text="Roll Number" prefWidth="100"/>
+            <TableColumn fx:id="colEmail" text="Institutional Email" prefWidth="160"/>
+            <TableColumn fx:id="colCgpa" text="CGPA" prefWidth="65"/>
+            <TableColumn fx:id="colBranch" text="Department / Branch" prefWidth="160"/>
+            <TableColumn fx:id="colCompany" text="Hiring Partner" prefWidth="130"/>
+            <TableColumn fx:id="colJobRole" text="Applied Role" prefWidth="150"/>
+            <TableColumn fx:id="colDate" text="Submission Date" prefWidth="120"/>
+            <TableColumn fx:id="colStatus" text="Pipeline Status" prefWidth="110"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>

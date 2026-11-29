@@ -83,7 +83,7 @@ export const ManageCompaniesPage: React.FC = () => {
 
   const handleDelete = async (id: number, name: string) => {
     const confirmed = window.confirm(
-      `Are you sure you want to permanently delete "${name}" from MySQL?\n\nThis will also remove any job postings associated with this company.`
+      `Are you sure you want to permanently delete "${name}"?\n\nThis will also remove any job postings associated with this company.`
     );
 
     if (!confirmed) return;
@@ -91,7 +91,7 @@ export const ManageCompaniesPage: React.FC = () => {
     try {
       setIsLoading(true);
       await companyService.deleteCompany(id);
-      showNotification(`✓ Company "${name}" successfully deleted from MySQL database.`, 'success');
+      showNotification(`✓ Company "${name}" successfully deleted.`, 'success');
       // Refresh list
       await loadCompanies();
     } catch (err: any) {
@@ -121,11 +121,11 @@ export const ManageCompaniesPage: React.FC = () => {
       if (isEditing && editingId !== null) {
         // UPDATE OPERATION (PUT /api/companies/{id})
         await companyService.updateCompany(editingId, formData);
-        showNotification(`✓ Company "${formData.name}" successfully updated in MySQL database.`, 'success');
+        showNotification(`✓ Company "${formData.name}" successfully updated.`, 'success');
       } else {
         // INSERT OPERATION (POST /api/companies)
         await companyService.createCompany(formData);
-        showNotification(`✓ New recruiting partner "${formData.name}" saved to MySQL database.`, 'success');
+        showNotification(`✓ New recruiting partner "${formData.name}" saved.`, 'success');
       }
 
       setShowModal(false);
@@ -164,7 +164,7 @@ export const ManageCompaniesPage: React.FC = () => {
             Manage Recruiting Partners
           </h2>
           <p className="text-muted small mb-0">
-            Full-stack CRUD operations backed by Spring Boot REST APIs and MySQL database.
+            Manage and view all registered corporate recruitment partners.
           </p>
         </div>
         <div className="mt-3 mt-md-0 d-flex gap-2">
@@ -172,7 +172,7 @@ export const ManageCompaniesPage: React.FC = () => {
             className="btn btn-outline-dark rounded-pill fw-bold small px-3"
             onClick={loadCompanies}
             disabled={isLoading}
-            title="Refresh from MySQL"
+            title="Refresh"
           >
             {isLoading ? 'Refreshing...' : '🔄 Refresh'}
           </button>
@@ -201,7 +201,7 @@ export const ManageCompaniesPage: React.FC = () => {
             Registered Companies ({companies.length})
           </h5>
           <span className="small text-muted">
-            {isLoading ? 'Synchronizing with MySQL...' : 'Persisted in MySQL'}
+            {isLoading ? 'Loading partners...' : 'Active Directory'}
           </span>
         </div>
 
@@ -410,11 +410,11 @@ export const ManageCompaniesPage: React.FC = () => {
                                 disabled={isSubmitting}
                               >
                                 {isSubmitting ? (
-                                  <span>Saving to MySQL...</span>
+                                  <span>Saving...</span>
                                 ) : isEditing ? (
-                                  'Update in MySQL'
+                                  'Update Company'
                                 ) : (
-                                  'Save to MySQL'
+                                  'Save Company'
                                 )}
                               </button>
                             </div>

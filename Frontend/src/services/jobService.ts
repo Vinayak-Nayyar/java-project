@@ -1,7 +1,6 @@
 import { api, ApiError } from './api';
 import { Job } from '../types/Job';
 import { NaukriJob, NaukriJobPageResponse, JobFilterOptions } from '../types/NaukriJob';
-import { MOCK_JOBS } from './mockData';
 
 export interface JobFilterParams {
   [key: string]: string | number | boolean | undefined | null;
@@ -59,31 +58,8 @@ export const jobService = {
       }
       return [];
     } catch (err) {
-      console.warn('[jobService] Backend unavailable, filtering cached mock jobs:', err);
-      let jobs = [...MOCK_JOBS];
-      if (filters?.search) {
-        const q = filters.search.toLowerCase();
-        jobs = jobs.filter(
-          (j) =>
-            j.title.toLowerCase().includes(q) ||
-            j.companyName.toLowerCase().includes(q) ||
-            j.location.toLowerCase().includes(q)
-        );
-      }
-      if (filters?.branch && filters.branch !== 'ALL') {
-        jobs = jobs.filter(
-          (j) =>
-            j.eligibleBranch.includes(filters.branch!) ||
-            j.eligibleBranch === 'All Branches'
-        );
-      }
-      if (filters?.category) {
-        const cat = filters.category.toLowerCase();
-        if (cat === 'remote') jobs = jobs.filter((j) => j.location.toLowerCase() === 'remote');
-        if (cat === 'internship') jobs = jobs.filter((j) => j.jobType === 'Internship');
-        if (cat === 'highpackage') jobs = jobs.filter((j) => j.salaryPackage >= 14);
-      }
-      return jobs;
+      console.error('[jobService] Could not load campus jobs:', err);
+      throw err;
     }
   },
 
@@ -91,24 +67,14 @@ export const jobService = {
    * Retrieves single campus job details by numeric ID.
    */
   async getJobById(id: number): Promise<Job> {
-    try {
-      return await api.get<Job>(`/jobs/${id}`);
-    } catch (err) {
-      const match = MOCK_JOBS.find((j) => j.id === id);
-      if (match) return match;
-      throw err;
-    }
+    return await api.get<Job>(`/jobs/${id}`);
   },
 
   /**
    * Retrieves jobs posted by a specific company.
    */
   async getJobsByCompany(companyId: number): Promise<Job[]> {
-    try {
-      return await api.get<Job[]>(`/companies/${companyId}/jobs`);
-    } catch (err) {
-      return MOCK_JOBS.filter((j) => j.companyId === companyId);
-    }
+    return await api.get<Job[]>(`/companies/${companyId}/jobs`);
   },
 
   /**
@@ -145,12 +111,7 @@ export const jobService = {
    * Calls GET /api/jobs/eligible/{studentId}.
    */
   async getEligibleJobs(studentId: number): Promise<Job[]> {
-    try {
-      const data = await api.get<Job[]>(`/jobs/eligible/${studentId}`);
-      return Array.isArray(data) ? data : [];
-    } catch (err) {
-      console.warn('[jobService] Failed to load eligible jobs from backend:', err);
-      return MOCK_JOBS.filter((j) => j.minCgpa <= 8.5);
-    }
+    const data = await api.get<Job[]>(`/jobs/eligible/${studentId}`);
+    return Array.isArray(data) ? data : [];
   }
 };

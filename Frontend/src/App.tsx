@@ -12,6 +12,7 @@ import { ManageCompaniesPage } from './pages/ManageCompaniesPage';
 import { MyApplicationsPage } from './pages/MyApplicationsPage';
 import { AdminApplicantsPage } from './pages/AdminApplicantsPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { LiveJobsPage } from './pages/LiveJobsPage';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
 export const App: React.FC = () => {
@@ -27,6 +28,9 @@ export const App: React.FC = () => {
           {/* Dedicated Explore Jobs Page (30,000+ Naukri MySQL dataset) */}
           <Route path="/explore-jobs" element={<ExploreJobsPage />} />
           <Route path="/explore" element={<ExploreJobsPage />} />
+
+          {/* Live vacancies from free job boards (external, link-out apply) */}
+          <Route path="/live-jobs" element={<LiveJobsPage />} />
 
           {/* Public Authentication Pages */}
           <Route path="/login" element={<LoginPage />} />

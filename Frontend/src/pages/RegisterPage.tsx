@@ -9,6 +9,12 @@ export const RegisterPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [rollNumber, setRollNumber] = useState('');
+  const [branch, setBranch] = useState('');
+  const [cgpa, setCgpa] = useState('');
+  const [graduationYear, setGraduationYear] = useState('');
+  const [phone, setPhone] = useState('');
+  const [inviteCode, setInviteCode] = useState('');
   const [role, setRole] = useState<'STUDENT' | 'ADMIN'>('STUDENT');
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -54,12 +60,37 @@ export const RegisterPage: React.FC = () => {
       newErrors.confirmPassword = 'Passwords do not match.';
     }
 
+    if (role === 'STUDENT') {
+      if (!rollNumber.trim()) newErrors.rollNumber = 'Roll number is required.';
+      if (!branch.trim()) newErrors.branch = 'Branch is required.';
+      const c = parseFloat(cgpa);
+      if (isNaN(c) || c < 0 || c > 10) newErrors.cgpa = 'Enter your CGPA (0 to 10).';
+      const g = parseInt(graduationYear, 10);
+      if (isNaN(g) || g < 2000 || g > 2100) newErrors.graduationYear = 'Enter a valid graduation year.';
+    } else if (!inviteCode.trim()) {
+      newErrors.inviteCode = 'The admin invite code is required.';
+    }
+
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      const res = await register({ name: fullName, email, password, role });
+      const res = await register(
+        role === 'STUDENT'
+          ? {
+              name: fullName,
+              email,
+              password,
+              role,
+              rollNumber: rollNumber.trim(),
+              branch: branch.trim(),
+              cgpa: parseFloat(cgpa),
+              graduationYear: parseInt(graduationYear, 10),
+              phone: phone.trim() || undefined
+            }
+          : { name: fullName, email, password, role, inviteCode: inviteCode.trim() }
+      );
       if (res && res.success === false) {
-        setErrors({ email: res.message || 'Registration failed.' });
+        setErrors({ form: res.message || 'Registration failed.' });
       } else {
         setFeedback('Registration successful! Welcome to NEXUS Placement Portal.');
         setTimeout(() => {
@@ -143,7 +174,7 @@ export const RegisterPage: React.FC = () => {
                 <input
                   type="email"
                   className={`form-control nexus-input ${errors.email ? 'is-invalid border-danger' : ''}`}
-                  placeholder="e.g. aarav.sharma@nexus.edu"
+                  placeholder="e.g. name_be24@thapar.edu (students use their institutional email)"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -177,6 +208,82 @@ export const RegisterPage: React.FC = () => {
                   <div className="text-danger small mt-1">{errors.confirmPassword}</div>
                 )}
               </div>
+
+              {role === 'STUDENT' && (
+              <>
+              <div className="mb-3">
+                <label className="form-label fw-bold small text-dark">Roll Number</label>
+                <input
+                  type="text"
+                  className={`form-control nexus-input ${errors.rollNumber ? 'is-invalid border-danger' : ''}`}
+                  placeholder="e.g. 1024030924"
+                  value={rollNumber}
+                  onChange={(e) => setRollNumber(e.target.value)}
+                />
+                {errors.rollNumber && <div className="text-danger small mt-1">{errors.rollNumber}</div>}
+              </div>
+              <div className="mb-3">
+                <label className="form-label fw-bold small text-dark">Branch</label>
+                <input
+                  type="text"
+                  className={`form-control nexus-input ${errors.branch ? 'is-invalid border-danger' : ''}`}
+                  placeholder="e.g. Computer Science & Engineering"
+                  value={branch}
+                  onChange={(e) => setBranch(e.target.value)}
+                />
+                {errors.branch && <div className="text-danger small mt-1">{errors.branch}</div>}
+              </div>
+              <div className="mb-3">
+                <label className="form-label fw-bold small text-dark">CGPA (0 to 10)</label>
+                <input
+                  type="text"
+                  className={`form-control nexus-input ${errors.cgpa ? 'is-invalid border-danger' : ''}`}
+                  placeholder="e.g. 8.5"
+                  value={cgpa}
+                  onChange={(e) => setCgpa(e.target.value)}
+                />
+                {errors.cgpa && <div className="text-danger small mt-1">{errors.cgpa}</div>}
+              </div>
+              <div className="mb-3">
+                <label className="form-label fw-bold small text-dark">Graduation Year</label>
+                <input
+                  type="text"
+                  className={`form-control nexus-input ${errors.graduationYear ? 'is-invalid border-danger' : ''}`}
+                  placeholder="e.g. 2027"
+                  value={graduationYear}
+                  onChange={(e) => setGraduationYear(e.target.value)}
+                />
+                {errors.graduationYear && <div className="text-danger small mt-1">{errors.graduationYear}</div>}
+              </div>
+              <div className="mb-3">
+                <label className="form-label fw-bold small text-dark">Phone (optional)</label>
+                <input
+                  type="text"
+                  className={`form-control nexus-input ${errors.phone ? 'is-invalid border-danger' : ''}`}
+                  placeholder="e.g. +91 98765 43210"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+                {errors.phone && <div className="text-danger small mt-1">{errors.phone}</div>}
+              </div>
+              </>
+              )}
+              {role === 'ADMIN' && (
+              <div className="mb-3">
+                <label className="form-label fw-bold small text-dark">Admin Invite Code</label>
+                <input
+                  type="password"
+                  className={`form-control nexus-input ${errors.inviteCode ? 'is-invalid border-danger' : ''}`}
+                  placeholder="Provided by the placement cell"
+                  value={inviteCode}
+                  onChange={(e) => setInviteCode(e.target.value)}
+                />
+                {errors.inviteCode && <div className="text-danger small mt-1">{errors.inviteCode}</div>}
+              </div>
+              )}
+              {errors.form && (
+                <div className="alert alert-danger border-2 border-dark rounded-3 small mb-3">{errors.form}</div>
+              )}
 
               {/* Submit Button */}
               <button type="submit" className="nexus-btn-primary w-100 justify-content-center py-2 mb-3">

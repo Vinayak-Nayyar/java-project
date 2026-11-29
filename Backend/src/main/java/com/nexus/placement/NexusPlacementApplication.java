@@ -9,6 +9,7 @@ import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
  * Notice: Excludes DataSourceAutoConfiguration since we explicitly utilize direct
  * JDBC Driver and DBConnection (as per Week 1 requirements, avoiding Spring Data JPA/Hibernate).
  */
+@org.springframework.scheduling.annotation.EnableScheduling
 @SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})
 public class NexusPlacementApplication {
 

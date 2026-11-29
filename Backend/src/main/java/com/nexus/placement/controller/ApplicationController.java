@@ -17,7 +17,6 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/applications")
-@CrossOrigin(origins = "*")
 public class ApplicationController {
     private final ApplicationService applicationService = new ApplicationService();
 
@@ -26,7 +25,8 @@ public class ApplicationController {
      * Student applies for a job with full eligibility and transaction checks.
      */
     @PostMapping({"", "/", "/apply"})
-    public ResponseEntity<Map<String, Object>> applyJob(@RequestBody Map<String, Object> request) {
+    public ResponseEntity<Map<String, Object>> applyJob(@RequestBody Map<String, Object> request,
+                                                       jakarta.servlet.http.HttpServletRequest httpRequest) {
         Map<String, Object> resp = new LinkedHashMap<>();
 
         int studentId = 0;
@@ -51,6 +51,17 @@ public class ApplicationController {
             return ResponseEntity.badRequest().body(resp);
         }
 
+        // Identity comes from the verified token, never from the request body.
+        com.nexus.placement.security.TokenService.Claims claims =
+                com.nexus.placement.security.AuthInterceptor.claims(httpRequest);
+        if (claims != null && claims.isStudent()) {
+            userId = claims.userId();
+            studentId = claims.studentId();
+        } else if (claims != null && claims.isAdmin()) {
+            resp.put("success", false);
+            resp.put("message", "Administrators cannot apply to jobs.");
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(resp);
+        }
         if (jobId <= 0) {
             resp.put("success", false);
             resp.put("reason", "JOB_NOT_FOUND");

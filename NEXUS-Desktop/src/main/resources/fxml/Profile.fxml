@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: transparent;"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.nexus.desktop.controller.ProfileController"
+            stylesheets="@../css/main.css, @../css/forms.css, @../css/components.css">
+
+    <VBox spacing="20">
+        <padding>
+            <Insets top="24" right="32" bottom="24" left="32"/>
+        </padding>
+
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="16">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Candidate Academic Profile" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+                <Label text="Manage personal details, academic eligibility, and verified technical competencies."
+                       style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+            </VBox>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="saveButton" text="💾 Save Changes" onAction="#handleSave" styleClass="btn-primary"/>
+                <Button text="🔄 Reload" onAction="#loadProfile" styleClass="btn-secondary"/>
+            </HBox>
+        </HBox>
+
+        <!-- Profile Form Card -->
+        <VBox spacing="16" styleClass="card">
+            <Label text="Personal &amp; Academic Credentials" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+
+            <GridPane hgap="16" vgap="14">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <!-- Name -->
+                <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                    <Label text="Full Name" styleClass="form-label"/>
+                    <TextField fx:id="nameField"/>
+                </VBox>
+
+                <!-- Email -->
+                <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                    <Label text="Institutional Email" styleClass="form-label"/>
+                    <TextField fx:id="emailField" editable="false" style="-fx-background-color: #F8FAFC;"/>
+                </VBox>
+
+                <!-- Roll Number -->
+                <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                    <Label text="Roll Number" styleClass="form-label"/>
+                    <TextField fx:id="rollField" editable="false" style="-fx-background-color: #F8FAFC;"/>
+                </VBox>
+
+                <!-- Phone -->
+                <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                    <Label text="Contact Phone Number" styleClass="form-label"/>
+                    <TextField fx:id="phoneField"/>
+                </VBox>
+
+                <!-- Branch -->
+                <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                    <Label text="Department / Branch" styleClass="form-label"/>
+                    <ComboBox fx:id="branchCombo" maxWidth="Double.MAX_VALUE"/>
+                </VBox>
+
+                <!-- CGPA -->
+                <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                    <Label text="Cumulative CGPA (0.0 - 10.0)" styleClass="form-label"/>
+                    <TextField fx:id="cgpaField"/>
+                </VBox>
+
+                <!-- Graduation Year -->
+                <VBox spacing="4" GridPane.rowIndex="3" GridPane.columnIndex="0">
+                    <Label text="Graduation Year" styleClass="form-label"/>
+                    <TextField fx:id="gradYearField"/>
+                </VBox>
+
+                <!-- College -->
+                <VBox spacing="4" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                    <Label text="College / University" styleClass="form-label"/>
+                    <TextField fx:id="collegeField"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <!-- Technical Skills Section Card -->
+        <VBox spacing="14" styleClass="card">
+            <Label text="Technical Competencies &amp; Skills Catalogue" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+            <Label text="Select your verified technical proficiencies. Selected skills are matched against live campus drive cut-offs."
+                   style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+
+            <!-- Selected Chips FlowPane -->
+            <Label text="Active Selected Skills:" style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #334155;"/>
+            <FlowPane fx:id="selectedSkillsPane" hgap="8" vgap="8" style="-fx-background-color: #F8FAFC; -fx-padding: 10; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;"/>
+
+            <!-- Available Catalogue Chips FlowPane -->
+            <Label text="Available Skills Catalogue (Click to Add):" style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #334155;"/>
+            <FlowPane fx:id="availableSkillsPane" hgap="8" vgap="8"/>
+        </VBox>
+
+        <!-- Status & Feedback Strip -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <ProgressIndicator fx:id="progressIndicator" prefWidth="18" prefHeight="18"/>
+            <Label fx:id="statusLabel" text="" style="-fx-font-size: 12px; -fx-text-fill: #0F4A37;" wrapText="true"/>
+        </HBox>
+    </VBox>
+</ScrollPane>

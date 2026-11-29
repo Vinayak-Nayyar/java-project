@@ -46,10 +46,42 @@ public class DBConnection {
      * @return active java.sql.Connection
      * @throws SQLException on connection failure
      */
+    private static String envOr(String name, String fallback) {
+        String v = System.getenv(name);
+        if (v != null && !v.isBlank()) {
+            return v.trim();
+        }
+        for (String candidate : new String[]{
+                ".env", "../.env", "Backend/.env",
+                System.getProperty("user.dir") + "/.env",
+                System.getProperty("user.dir") + "/../.env"
+        }) {
+            java.io.File f = new java.io.File(candidate);
+            if (f.exists() && f.isFile()) {
+                try (InputStream fin = new java.io.FileInputStream(f)) {
+                    Properties envProps = new Properties();
+                    envProps.load(fin);
+                    String val = envProps.getProperty(name);
+                    if (val != null && !val.trim().isEmpty()) {
+                        return val.trim();
+                    }
+                } catch (Exception ignored) {}
+            }
+        }
+        return fallback != null ? fallback : "";
+    }
+
     public static Connection getConnection() throws SQLException {
+        // Environment variables override db.properties so no secret has to live in version control.
+        String host = System.getenv("DB_HOST");
+        String port = System.getenv("DB_PORT");
         String url = properties.getProperty("db.url");
-        String user = properties.getProperty("db.user");
-        String password = properties.getProperty("db.password");
+        if (host != null && !host.isBlank()) {
+            url = "jdbc:mysql://" + host.trim() + ":" + (port != null && !port.isBlank() ? port.trim() : "3306")
+                    + "/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+        }
+        String user = envOr("DB_USER", properties.getProperty("db.user"));
+        String password = envOr("DB_PASSWORD", properties.getProperty("db.password"));
 
         try {
             Connection connection = DriverManager.getConnection(url, user, password);

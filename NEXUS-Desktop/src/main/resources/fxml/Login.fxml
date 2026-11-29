@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="20" style="-fx-background-color: #0F4A37;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.nexus.desktop.controller.LoginController"
+      stylesheets="@../css/main.css, @../css/forms.css">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <!-- Brand Header -->
+    <VBox alignment="CENTER" spacing="6">
+        <Label text="NEXUS" style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+        <Label text="SMART PLACEMENT &amp; JOB MANAGEMENT"
+               style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #FEE054; -fx-letter-spacing: 2px;"/>
+        <Label text="Desktop Portal for Students and Placement Officers" style="-fx-font-size: 13px; -fx-text-fill: #E2E8F0;"/>
+    </VBox>
+
+    <!-- Login Card -->
+    <VBox spacing="14" styleClass="card" maxWidth="420" prefWidth="420">
+        <padding>
+            <Insets top="28" right="28" bottom="28" left="28"/>
+        </padding>
+
+        <Label text="Sign In to Your Account" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+        <Label text="Access student applications, campus drives, and recruitment intelligence."
+               wrapText="true" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+
+        <VBox spacing="6">
+            <Label text="Email Address" styleClass="form-label"/>
+            <TextField fx:id="emailField" promptText="name@nexus.edu or student email" prefHeight="38"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Password" styleClass="form-label"/>
+            <PasswordField fx:id="passwordField" promptText="••••••••" prefHeight="38"/>
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Button fx:id="quickFillStudentButton" text="Demo Student" styleClass="btn-secondary"
+                    style="-fx-font-size: 11px; -fx-padding: 4 8 4 8;"/>
+            <Button fx:id="quickFillAdminButton" text="Demo Admin" styleClass="btn-secondary"
+                    style="-fx-font-size: 11px; -fx-padding: 4 8 4 8;"/>
+        </HBox>
+
+        <Button fx:id="loginButton" text="Sign In to Portal →" onAction="#handleLogin"
+                styleClass="btn-primary" maxWidth="Double.MAX_VALUE" prefHeight="42"/>
+
+        <HBox alignment="CENTER" spacing="6">
+            <Label text="Don't have an account?" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+            <Hyperlink text="Register Candidate" onAction="#handleGoToRegister"
+                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="10">
+            <ProgressIndicator fx:id="progressIndicator" prefWidth="18" prefHeight="18"/>
+            <Label fx:id="statusLabel" text="Connected to Spring Boot: http://localhost:8080"
+                   style="-fx-font-size: 11px; -fx-text-fill: #64748B;" wrapText="true"/>
+        </HBox>
+    </VBox>
+</VBox>

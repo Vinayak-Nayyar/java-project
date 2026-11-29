@@ -1,19 +1,19 @@
 package com.nexus.placement.config;
 
-import com.nexus.placement.util.AppLogger;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.jdbc.DataSourceBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.lang.NonNull;
 
 import javax.sql.DataSource;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
+import java.util.Objects;
 import java.util.Properties;
 
 /**
@@ -45,10 +45,14 @@ public class NaukriDatabaseConfig {
             }
         } catch (Exception ignored) {}
 
-        // 3. Check .env file in project root
-        for (String candidate : new String[]{".env", "../.env", "c:\\Users\\HP\\OneDrive\\Desktop\\java project\\.env"}) {
+        // 3. Check .env file in workspace root and parent directories
+        for (String candidate : new String[]{
+                ".env", "../.env", "Backend/.env",
+                System.getProperty("user.dir") + "/.env",
+                System.getProperty("user.dir") + "/../.env"
+        }) {
             File f = new File(candidate);
-            if (f.exists()) {
+            if (f.exists() && f.isFile()) {
                 try (InputStream fin = new FileInputStream(f)) {
                     Properties envProps = new Properties();
                     envProps.load(fin);
@@ -65,7 +69,7 @@ public class NaukriDatabaseConfig {
     // Connection 1: placement_management (Primary)
     @Primary
     @Bean(name = "existingDataSource")
-    @ConfigurationProperties(prefix = "spring.datasource")
+    @NonNull
     public DataSource existingDataSource(
             @Value("${spring.datasource.url:jdbc:mysql://localhost:3306/placement_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}") String url,
             @Value("${spring.datasource.username:root}") String username,
@@ -73,23 +77,24 @@ public class NaukriDatabaseConfig {
             @Value("${spring.datasource.driver-class-name:com.mysql.cj.jdbc.Driver}") String driver) {
 
         String effectivePassword = resolvePassword(password);
-        return DataSourceBuilder.create()
+        return Objects.requireNonNull(DataSourceBuilder.create()
                 .url(url)
                 .username(username)
                 .password(effectivePassword)
                 .driverClassName(driver)
-                .build();
+                .build());
     }
 
     @Primary
     @Bean(name = "existingJdbcTemplate")
-    public JdbcTemplate existingJdbcTemplate(@Qualifier("existingDataSource") DataSource dataSource) {
-        return new JdbcTemplate(dataSource);
+    @NonNull
+    public JdbcTemplate existingJdbcTemplate(@Qualifier("existingDataSource") @NonNull DataSource dataSource) {
+        return new JdbcTemplate(Objects.requireNonNull(dataSource, "existingDataSource must not be null"));
     }
 
     // Connection 2: naukri_jobs (Secondary)
     @Bean(name = "naukriDataSource")
-    @ConfigurationProperties(prefix = "naukri.datasource")
+    @NonNull
     public DataSource naukriDataSource(
             @Value("${naukri.datasource.url:jdbc:mysql://localhost:3306/naukri_jobs?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}") String url,
             @Value("${naukri.datasource.username:root}") String username,
@@ -97,16 +102,17 @@ public class NaukriDatabaseConfig {
             @Value("${naukri.datasource.driver-class-name:com.mysql.cj.jdbc.Driver}") String driver) {
 
         String effectivePassword = resolvePassword(password);
-        return DataSourceBuilder.create()
+        return Objects.requireNonNull(DataSourceBuilder.create()
                 .url(url)
                 .username(username)
                 .password(effectivePassword)
                 .driverClassName(driver)
-                .build();
+                .build());
     }
 
     @Bean(name = "naukriJdbcTemplate")
-    public JdbcTemplate naukriJdbcTemplate(@Qualifier("naukriDataSource") DataSource dataSource) {
-        return new JdbcTemplate(dataSource);
+    @NonNull
+    public JdbcTemplate naukriJdbcTemplate(@Qualifier("naukriDataSource") @NonNull DataSource dataSource) {
+        return new JdbcTemplate(Objects.requireNonNull(dataSource, "naukriDataSource must not be null"));
     }
 }

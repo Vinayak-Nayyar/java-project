@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: transparent;"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.nexus.desktop.controller.CareerIntelligenceController"
+            stylesheets="@../css/main.css, @../css/dashboard.css, @../css/components.css">
+
+    <VBox spacing="20">
+        <padding>
+            <Insets top="24" right="32" bottom="24" left="32"/>
+        </padding>
+
+        <!-- Header -->
+        <VBox spacing="4">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="AI &amp; ATS CAREER EVALUATOR" styleClass="badge-pill-yellow" style="-fx-text-fill: #713F12;"/>
+            </HBox>
+            <Label text="Career Intelligence &amp; Resume Optimization" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+            <Label text="Evaluate candidate compatibility against market cut-offs, detect skill gaps, and follow roadmap preparation."
+                   style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+        </VBox>
+
+        <!-- Intelligence Score Banner -->
+        <HBox spacing="20" styleClass="hero-banner" alignment="CENTER_LEFT">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="ATS COMPLIANCE SCORE" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #FEE054;"/>
+                <Label fx:id="atsScoreLabel" text="86 / 100" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+                <Label fx:id="atsRatingLabel" text="Strong Candidate Profile • High Shortlist Probability"
+                       style="-fx-font-size: 13px; -fx-text-fill: #E2E8F0;"/>
+            </VBox>
+
+            <VBox spacing="4" alignment="CENTER_RIGHT">
+                <Label text="JOB READINESS" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #FEE054;"/>
+                <Label fx:id="readinessLabel" text="90%" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #10B981;"/>
+                <Label text="Overall Technical Match" style="-fx-font-size: 11px; -fx-text-fill: #CBD5E1;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Skill Gap Analysis Card -->
+        <VBox spacing="14" styleClass="card">
+            <Label text="Skill Gap Analysis" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+            <Label text="Comparison between candidate's verified skills and hiring partner requirements."
+                   style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+
+            <HBox spacing="24">
+                <!-- Matched Skills -->
+                <VBox spacing="8" HBox.hgrow="ALWAYS" style="-fx-background-color: #ECFDF5; -fx-padding: 14; -fx-background-radius: 8;">
+                    <Label text="✓ Matched Competencies" style="-fx-font-weight: bold; -fx-text-fill: #065F46;"/>
+                    <FlowPane fx:id="matchedSkillsPane" hgap="6" vgap="6"/>
+                </VBox>
+
+                <!-- Missing Skills -->
+                <VBox spacing="8" HBox.hgrow="ALWAYS" style="-fx-background-color: #FEF2F2; -fx-padding: 14; -fx-background-radius: 8;">
+                    <Label text="⚠ Recommended Additions" style="-fx-font-weight: bold; -fx-text-fill: #991B1B;"/>
+                    <FlowPane fx:id="missingSkillsPane" hgap="6" vgap="6"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Actionable Recommendations Card -->
+        <VBox spacing="14" styleClass="card">
+            <Label text="Curriculum &amp; Resume Impact Suggestions" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+            <VBox fx:id="recommendationsBox" spacing="8"/>
+        </VBox>
+
+        <!-- Learning Roadmap Milestones -->
+        <VBox spacing="14" styleClass="card">
+            <Label text="Milestone-Based Career Roadmap" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+            <VBox fx:id="roadmapBox" spacing="8"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

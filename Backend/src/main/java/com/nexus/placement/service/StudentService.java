@@ -4,6 +4,7 @@ import com.nexus.placement.dao.SkillDAO;
 import com.nexus.placement.dao.SkillDAOImpl;
 import com.nexus.placement.dao.StudentDAO;
 import com.nexus.placement.dao.StudentDAOImpl;
+import com.nexus.placement.model.Skill;
 import com.nexus.placement.model.Student;
 import com.nexus.placement.util.AppLogger;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,13 @@ import java.util.*;
 public class StudentService {
     private final StudentDAO studentDAO = new StudentDAOImpl();
     private final SkillDAO skillDAO = new SkillDAOImpl();
+
+    /**
+     * Retrieves the predefined skill catalogue from the database via SkillDAO.
+     */
+    public List<Skill> getSkillsCatalogue() {
+        return skillDAO.findAll();
+    }
 
     /**
      * Retrieves all students.

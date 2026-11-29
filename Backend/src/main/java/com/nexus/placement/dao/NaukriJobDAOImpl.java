@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Repository;
 
-import javax.sql.DataSource;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
@@ -25,7 +25,7 @@ public class NaukriJobDAOImpl implements NaukriJobDAO {
 
     private static final RowMapper<NaukriJob> ROW_MAPPER = new RowMapper<>() {
         @Override
-        public NaukriJob mapRow(ResultSet rs, int rowNum) throws SQLException {
+        public NaukriJob mapRow(@NonNull ResultSet rs, int rowNum) throws SQLException {
             return new NaukriJob(
                     rs.getString("uniq_id"),
                     rs.getString("crawl_timestamp"),

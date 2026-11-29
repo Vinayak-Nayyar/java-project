@@ -1,16 +1,38 @@
-import React, { useState } from 'react';
-import { MOCK_JOBS } from '../../services/mockData';
-import { useAuth, DEFAULT_MOCK_STUDENT } from '../../context/AuthContext';
+import React, { useEffect, useState } from 'react';
+import { jobService } from '../../services/jobService';
+import { Job } from '../../types/Job';
+import { useAuth, GUEST_STUDENT } from '../../context/AuthContext';
 import { evaluateJobReadiness } from '../../services/careerIntelligenceService';
 import { Badge } from '../Badge';
 
 export const JobReadinessTab: React.FC = () => {
   const { user } = useAuth();
-  const student = (user && user.role === 'STUDENT') ? user : DEFAULT_MOCK_STUDENT;
+  const student = (user && user.role === 'STUDENT') ? user : GUEST_STUDENT;
 
-  const [selectedJobId, setSelectedJobId] = useState<number>(MOCK_JOBS[0].id);
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [selectedJobId, setSelectedJobId] = useState<number>(0);
 
-  const selectedJob = MOCK_JOBS.find((j) => j.id === selectedJobId) || MOCK_JOBS[0];
+  useEffect(() => {
+    jobService
+      .getJobs()
+      .then((list) => {
+        setJobs(list);
+        if (list.length > 0) setSelectedJobId(list[0].id);
+      })
+      .catch((e) => setLoadError(e?.message || 'Could not load campus jobs.'));
+  }, []);
+
+  const selectedJob = jobs.find((j) => j.id === selectedJobId) || jobs[0];
+
+  if (!selectedJob) {
+    return (
+      <div className="py-4 text-center text-muted small">
+        {loadError ? loadError : 'No campus placement jobs are available to evaluate yet.'}
+      </div>
+    );
+  }
+
   const readiness = evaluateJobReadiness(selectedJob, student);
 
   const getCategoryBadgeVariant = (cat: string) => {
@@ -51,7 +73,7 @@ export const JobReadinessTab: React.FC = () => {
               value={selectedJobId}
               onChange={(e) => setSelectedJobId(Number(e.target.value))}
             >
-              {MOCK_JOBS.map((job) => (
+              {jobs.map((job) => (
                 <option key={job.id} value={job.id}>
                   {job.companyName} — {job.title} ({job.location} • ₹{job.salaryPackage} LPA)
                 </option>
@@ -60,7 +82,7 @@ export const JobReadinessTab: React.FC = () => {
           </div>
           <div className="col-md-4 text-md-end">
             <span className="text-muted small">
-              Evaluating against <strong>{MOCK_JOBS.length}</strong> active corporate campus openings
+              Evaluating against <strong>{jobs.length}</strong> active corporate campus openings
             </span>
           </div>
         </div>

@@ -1,0 +1,57 @@
+/* ========================================================
+   NEXUS Desktop Design System - components.css
+   ======================================================== */
+
+.badge-pill-green {
+    -fx-background-color: #DEF7EC;
+    -fx-text-fill: #03543F;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 12px;
+}
+
+.badge-pill-yellow {
+    -fx-background-color: #FEF08A;
+    -fx-text-fill: #713F12;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 12px;
+}
+
+.badge-pill-red {
+    -fx-background-color: #FDE8E8;
+    -fx-text-fill: #9B1C1C;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 12px;
+}
+
+.badge-pill-lilac {
+    -fx-background-color: #EDE9FE;
+    -fx-text-fill: #5B21B6;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 12px;
+}
+
+.skill-chip {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-padding: 4 8 4 8;
+    -fx-background-radius: 12px;
+}
+
+.skill-chip:hover {
+    -fx-background-color: #CBD5E1;
+}
+
+.skill-chip-selected {
+    -fx-background-color: #0F4A37;
+    -fx-text-fill: #FFFFFF;
+}

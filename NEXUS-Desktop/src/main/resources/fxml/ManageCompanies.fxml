@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.nexus.desktop.controller.ManageCompaniesController"
+      stylesheets="@../css/main.css, @../css/forms.css, @../css/tables.css, @../css/components.css">
+
+    <padding>
+        <Insets top="24" right="28" bottom="24" left="28"/>
+    </padding>
+
+    <!-- Header Section -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Partner Companies Management" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+            <Label text="Manage approved institutional hiring partners, corporate sectors, and official recruiters."
+                   style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="＋ Add New Company" onAction="#handleAddCompany" styleClass="btn-accent"/>
+            <Button text="🗑 Delete Partner" onAction="#handleDeleteCompany" styleClass="btn-danger"/>
+            <Button text="📥 Export CSV" onAction="#handleExportCsv" styleClass="btn-secondary"/>
+            <Button text="🔄 Refresh" onAction="#loadCompanies" styleClass="btn-primary"/>
+        </HBox>
+    </HBox>
+
+    <!-- Filter Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="card" style="-fx-padding: 12 16 12 16;">
+        <TextField fx:id="searchField" promptText="Search hiring partner by name or sector..." HBox.hgrow="ALWAYS" prefHeight="36"/>
+        <ProgressIndicator fx:id="loadingIndicator" prefWidth="18" prefHeight="18"/>
+        <Label fx:id="countLabel" text="Loading partners..." style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="companiesTable" VBox.vgrow="ALWAYS" prefHeight="450">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colName" text="Company Name" prefWidth="200"/>
+            <TableColumn fx:id="colIndustry" text="Industry / Sector" prefWidth="180"/>
+            <TableColumn fx:id="colLocation" text="Headquarters / Location" prefWidth="160"/>
+            <TableColumn fx:id="colWebsite" text="Official Website" prefWidth="180"/>
+            <TableColumn fx:id="colEmail" text="Recruiter Email" prefWidth="180"/>
+            <TableColumn fx:id="colDescription" text="Description" prefWidth="240"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>

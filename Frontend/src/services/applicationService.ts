@@ -1,6 +1,5 @@
 import { api, ApiError } from './api';
 import { Application, ApplicationStatus } from '../types/Application';
-import { MOCK_APPLICATIONS } from './mockData';
 
 export interface ApplyResult {
   success: boolean;
@@ -38,32 +37,19 @@ export const applicationService = {
 
   /**
    * Retrieves applications submitted by a student via GET /api/applications/student/{studentId}.
-   * Falls back gracefully to mock applications if backend is unreachable.
+   * Throws if the backend is unreachable; callers show the error.
    */
   async getStudentApplications(studentId: number): Promise<Application[]> {
-    try {
-      const data = await api.get<Application[]>(`/applications/student/${studentId}`);
-      if (Array.isArray(data) && data.length > 0) {
-        return data;
-      }
-      return Array.isArray(data) ? data : [];
-    } catch (err) {
-      console.warn('[applicationService] Backend unavailable, using cached student applications:', err);
-      return MOCK_APPLICATIONS.filter((a) => a.studentId === studentId || a.studentId === 1);
-    }
+    const data = await api.get<Application[]>(`/applications/student/${studentId}`);
+    return Array.isArray(data) ? data : [];
   },
 
   /**
    * Retrieves all applicants for a given job via GET /api/applications/job/{jobId}.
    */
   async getJobApplicants(jobId: number): Promise<Application[]> {
-    try {
-      const data = await api.get<Application[]>(`/applications/job/${jobId}`);
-      return Array.isArray(data) ? data : [];
-    } catch (err) {
-      console.warn('[applicationService] Error loading job applicants:', err);
-      return MOCK_APPLICATIONS.filter((a) => a.jobId === jobId);
-    }
+    const data = await api.get<Application[]>(`/applications/job/${jobId}`);
+    return Array.isArray(data) ? data : [];
   },
 
   /**

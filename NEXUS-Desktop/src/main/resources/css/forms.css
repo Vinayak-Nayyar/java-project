@@ -1,0 +1,31 @@
+/* ========================================================
+   NEXUS Desktop Design System - forms.css
+   ======================================================== */
+
+.form-label {
+    -fx-font-weight: 600;
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+}
+
+.text-field, .password-field, .combo-box, .date-picker, .text-area {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 13px;
+    -fx-text-fill: #0F172A;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused, .date-picker:focused, .text-area:focused {
+    -fx-border-color: #0F4A37;
+    -fx-effect: dropshadow(gaussian, rgba(15, 74, 55, 0.2), 6, 0, 0, 0);
+}
+
+.error-label {
+    -fx-text-fill: #DC2626;
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+}

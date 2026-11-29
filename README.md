@@ -1,3 +1,5 @@
+> **Setup, environment variables, test steps and demo cases: see [SETUP_LOCAL.md](SETUP_LOCAL.md).**
+
 # NEXUS: Smart Placement and Job Management System
 
 **Academic Capstone Project (Week 1 Implementation)**

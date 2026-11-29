@@ -40,7 +40,8 @@ public class EmailVerificationController {
      */
     @PostMapping("/request-change")
     public ResponseEntity<Map<String, Object>> requestEmailChange(
-            @RequestBody Map<String, Object> request) {
+            @RequestBody Map<String, Object> request,
+            jakarta.servlet.http.HttpServletRequest httpRequest) {
 
         Map<String, Object> resp = new LinkedHashMap<>();
 
@@ -53,6 +54,12 @@ public class EmailVerificationController {
             resp.put("status", "ERROR");
             resp.put("message", "Invalid user ID.");
             return ResponseEntity.badRequest().body(resp);
+        }
+        com.nexus.placement.security.TokenService.Claims claims = com.nexus.placement.security.AuthInterceptor.claims(httpRequest);
+        if (claims == null || claims.userId() != userId) {
+            resp.put("status", "FORBIDDEN");
+            resp.put("message", "You can only change your own email.");
+            return ResponseEntity.status(403).body(resp);
         }
 
         String currentEmail = request.get("currentEmail") instanceof String
@@ -254,7 +261,8 @@ public class EmailVerificationController {
      */
     @PostMapping("/verify-change")
     public ResponseEntity<Map<String, Object>> verifyEmailChange(
-            @RequestBody Map<String, Object> request) {
+            @RequestBody Map<String, Object> request,
+            jakarta.servlet.http.HttpServletRequest httpRequest) {
 
         Map<String, Object> resp = new LinkedHashMap<>();
 
@@ -266,6 +274,13 @@ public class EmailVerificationController {
             resp.put("status", "ERROR");
             resp.put("message", "Invalid user ID.");
             return ResponseEntity.badRequest().body(resp);
+        }
+
+        com.nexus.placement.security.TokenService.Claims claims = com.nexus.placement.security.AuthInterceptor.claims(httpRequest);
+        if (claims == null || claims.userId() != userId) {
+            resp.put("status", "FORBIDDEN");
+            resp.put("message", "You can only change your own email.");
+            return ResponseEntity.status(403).body(resp);
         }
 
         String newEmail = request.get("newEmail") instanceof String

@@ -23,7 +23,7 @@ export const ExploreJobsPage: React.FC = () => {
   const [selectedExperience, setSelectedExperience] = useState<string>('');
   const [selectedRoleCategory, setSelectedRoleCategory] = useState<string>('');
 
-  // Filter options loaded from database
+  // Filter options loaded from backend
   const [filterOptions, setFilterOptions] = useState<JobFilterOptions>({
     locations: [],
     roleCategories: [],
@@ -78,7 +78,7 @@ export const ExploreJobsPage: React.FC = () => {
     } catch (err: any) {
       console.error('[ExploreJobsPage] Error fetching jobs:', err);
       setErrorMessage(
-        err.message || 'Failed to connect to MySQL database via Spring Boot backend.'
+        err.message || 'Unable to load jobs at this moment. Please check your network connection or try again.'
       );
     } finally {
       setIsLoading(false);
@@ -154,24 +154,17 @@ export const ExploreJobsPage: React.FC = () => {
         }}
       >
         <div className="row align-items-center">
-          <div className="col-lg-8">
+          <div className="col-12">
             <span
               className="badge bg-warning text-dark fw-bold mb-3 px-3 py-2 text-uppercase font-monospace"
-              style={{ border: '2px solid #1E293B', borderRadius: '8px' }}
+              style={{ border: '2px solid #1E293B', borderRadius: '8px', letterSpacing: '0.5px' }}
             >
-              LIVE MARKET DATABASE • 30,000+ REAL VACANCIES
+              30,000+ JOB OPPORTUNITIES
             </span>
             <h1 className="fw-bolder display-5 mb-2">Explore Industry Jobs</h1>
-            <p className="lead mb-0 opacity-90">
-              Browse, filter, and discover career opportunities across India retrieved directly from the MySQL database via Spring Boot JDBC.
+            <p className="lead mb-0 opacity-90" style={{ maxWidth: '850px', lineHeight: 1.6 }}>
+              Discover career opportunities across India and find roles that match your skills, experience and ambitions.
             </p>
-          </div>
-          <div className="col-lg-4 text-lg-end mt-3 mt-lg-0">
-            <div className="d-inline-block bg-white text-dark p-3 rounded-3 border-2 border-dark" style={{ border: '2px solid #1E293B' }}>
-              <div className="small text-muted fw-semibold">DATABASE STATUS</div>
-              <div className="h4 fw-bold text-success mb-0">● Connected (MySQL)</div>
-              <div className="small text-muted">Table: naukri_jobs.jobs</div>
-            </div>
           </div>
         </div>
       </div>

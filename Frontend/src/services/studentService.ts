@@ -1,6 +1,5 @@
 import { api } from './api';
 import { AuthUser } from '../types/AuthUser';
-import { DEFAULT_MOCK_STUDENT } from '../context/AuthContext';
 
 export interface SkillCatalogueItem {
   id: number;
@@ -13,13 +12,8 @@ export const studentService = {
    * Retrieves all students from Spring Boot backend.
    */
   async getStudents(): Promise<AuthUser[]> {
-    try {
-      const data = await api.get<AuthUser[]>('/students');
-      return Array.isArray(data) ? data : [];
-    } catch (err) {
-      console.warn('[studentService] Failed to load students list from backend:', err);
-      return [DEFAULT_MOCK_STUDENT];
-    }
+    const data = await api.get<AuthUser[]>('/students');
+    return Array.isArray(data) ? data : [];
   },
 
   /**

@@ -109,9 +109,9 @@ export const Footer: React.FC = () => {
                               application tracking.
                             </p>
                             <ul>
-                              <li>Layered Java + JDBC Backend with clean DAO segregation.</li>
+                              <li>High-performance Java backend architecture with end-to-end security.</li>
                               <li>Type-safe React + TypeScript interface with responsive neo-editorial design.</li>
-                              <li>Relational 3NF MySQL database with automated referential integrity.</li>
+                              <li>High-throughput data storage with automated referential integrity.</li>
                             </ul>
                           </>
                         )

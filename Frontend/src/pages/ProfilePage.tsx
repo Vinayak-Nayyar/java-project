@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { resumeService } from '../services/resumeService';
 import { useAuth } from '../context/AuthContext';
 import { Badge } from '../components/Badge';
 import { SkillSelector } from '../components/SkillSelector';
@@ -38,10 +39,19 @@ export const ProfilePage: React.FC = () => {
   });
 
   const [skills, setSkills] = useState<string[]>(
-    user?.skills || ['Java', 'Spring Boot', 'React', 'TypeScript', 'MySQL']
+    user?.skills || []
   );
   const [avatarPreview, setAvatarPreview] = useState<string | null>(user?.avatarUrl || null);
   const [resumeFileName, setResumeFileName] = useState<string | null>(user?.resumeFileName || null);
+
+  useEffect(() => {
+    if (user?.role === 'STUDENT' && user.studentId) {
+      resumeService
+        .getInfo(user.studentId)
+        .then((info) => setResumeFileName(info ? info.fileName : null))
+        .catch(() => undefined);
+    }
+  }, [user?.studentId, user?.role]);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [feedback, setFeedback] = useState<{ type: 'success' | 'danger'; message: string } | null>(null);
@@ -139,24 +149,30 @@ export const ProfilePage: React.FC = () => {
       return copy;
     });
 
-    setUploadProgress(25);
-    const interval = setInterval(() => {
-      setUploadProgress((prev) => {
-        if (prev === null || prev >= 100) {
-          clearInterval(interval);
-          setResumeFileName(file.name);
-          return null;
-        }
-        return prev + 25;
+    if (!user?.studentId) {
+      setErrors((prev) => ({ ...prev, resume: 'Your student record was not found. Please log in again.' }));
+      return;
+    }
+    setUploadProgress(50);
+    resumeService
+      .upload(user.studentId, file)
+      .then((info) => {
+        setResumeFileName(info.fileName);
+        setFeedback({ type: 'success', message: 'Resume uploaded and saved to your account.' });
+      })
+      .catch((err) => setErrors((prev) => ({ ...prev, resume: err?.message || 'Upload failed.' })))
+      .finally(() => {
+        setUploadProgress(null);
+        if (resumeInputRef.current) resumeInputRef.current.value = '';
       });
-    }, 120);
   };
 
   const handleRemoveResume = () => {
-    setResumeFileName(null);
-    if (resumeInputRef.current) {
-      resumeInputRef.current.value = '';
-    }
+    if (!user?.studentId) return;
+    resumeService
+      .remove(user.studentId)
+      .then(() => setResumeFileName(null))
+      .catch((err) => setErrors((prev) => ({ ...prev, resume: err?.message || 'Could not remove the resume.' })));
   };
 
   // Form Validation & Save
@@ -204,8 +220,7 @@ export const ProfilePage: React.FC = () => {
             branch: formData.branch.trim(),
             graduationYear: parseInt(formData.graduationYear, 10),
             cgpa: parseFloat(formData.cgpa),
-            skills,
-            resumeFileName: resumeFileName || undefined
+            skills
           }
         : {
             department: formData.department.trim(),
@@ -831,7 +846,7 @@ export const ProfilePage: React.FC = () => {
                         {resumeFileName}
                       </div>
                       <small className="text-muted d-block text-truncate">
-                        Verified student placement resume • Active for 2026-27 drives
+                        Stored securely in your NEXUS account
                       </small>
                     </div>
                   </div>
@@ -841,7 +856,7 @@ export const ProfilePage: React.FC = () => {
                     <button
                       type="button"
                       className="btn btn-sm btn-outline-dark rounded-pill fw-bold px-3"
-                      onClick={() => alert(`Previewing verified resume: ${resumeFileName}`)}
+                      onClick={() => user?.studentId && resumeService.open(user.studentId).catch((e) => setErrors((p) => ({ ...p, resume: e.message })))}
                     >
                       👁️ View Document
                     </button>

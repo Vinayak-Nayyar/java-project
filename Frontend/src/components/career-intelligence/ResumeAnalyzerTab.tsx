@@ -1,352 +1,231 @@
-import React, { useState } from 'react';
-import { useAuth, DEFAULT_MOCK_STUDENT } from '../../context/AuthContext';
-import { evaluateResumeQuality, ResumeAnalysisScore } from '../../services/careerIntelligenceService';
-import { Badge } from '../Badge';
+import React, { useEffect, useRef, useState } from 'react';
+import { useAuth } from '../../context/AuthContext';
+import { jobService } from '../../services/jobService';
+import { resumeService, AtsAnalysis, ResumeInfo, AnalyzeTarget } from '../../services/resumeService';
+import { Job } from '../../types/Job';
+
+type TargetMode = 'general' | 'campus' | 'role' | 'description';
 
 export const ResumeAnalyzerTab: React.FC = () => {
   const { user } = useAuth();
-  const student = (user && user.role === 'STUDENT') ? user : DEFAULT_MOCK_STUDENT;
+  const studentId = user?.role === 'STUDENT' ? user.studentId ?? 0 : 0;
 
-  const [activeFile, setActiveFile] = useState<{ name: string; size: string } | null>(
-    student.resumeFileName ? { name: student.resumeFileName, size: '428 KB' } : null
-  );
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [analysisResult, setAnalysisResult] = useState<ResumeAnalysisScore | null>(() =>
-    evaluateResumeQuality(student)
-  );
-  const [isDragging, setIsDragging] = useState(false);
-  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [info, setInfo] = useState<ResumeInfo | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<AtsAnalysis | null>(null);
 
-  const handleFileUpload = (file: File) => {
-    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-      setUploadError('Only PDF resume files (.pdf) are supported.');
-      return;
+  const [mode, setMode] = useState<TargetMode>('general');
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [jobId, setJobId] = useState<number>(0);
+  const [role, setRole] = useState('');
+  const [description, setDescription] = useState('');
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!studentId) return;
+    resumeService.getInfo(studentId).then(setInfo).catch(() => undefined);
+    jobService
+      .getJobs()
+      .then((list) => {
+        setJobs(list);
+        if (list.length) setJobId(list[0].id);
+      })
+      .catch(() => undefined);
+  }, [studentId]);
+
+  const upload = async (file: File) => {
+    setError(null);
+    if (!file.name.toLowerCase().endsWith('.pdf')) return setError('Only PDF files (.pdf) are supported.');
+    if (file.size > 5 * 1024 * 1024) return setError('The file is larger than 5 MB.');
+    setBusy(true);
+    try {
+      setInfo(await resumeService.upload(studentId, file));
+      setResult(null);
+    } catch (e: any) {
+      setError(e?.message || 'Upload failed.');
+    } finally {
+      setBusy(false);
+      if (fileRef.current) fileRef.current.value = '';
     }
-    if (file.size > 5 * 1024 * 1024) {
-      setUploadError('Resume file size cannot exceed 5MB.');
-      return;
+  };
+
+  const analyze = async () => {
+    setError(null);
+    const target: AnalyzeTarget = {};
+    if (mode === 'campus' && jobId) target.jobId = jobId;
+    if (mode === 'role') {
+      if (!role.trim()) return setError('Type the role you are targeting, e.g. Java Developer.');
+      target.targetRole = role.trim();
     }
-
-    setUploadError(null);
-    const sizeStr = `${(file.size / 1024).toFixed(1)} KB`;
-    setActiveFile({ name: file.name, size: sizeStr });
-
-    // Trigger analysis
-    runAnalysis();
+    if (mode === 'description') {
+      if (description.trim().length < 30) return setError('Paste the full job description (at least a few lines).');
+      target.jobDescription = description.trim();
+      target.targetRole = role.trim() || undefined;
+    }
+    setBusy(true);
+    try {
+      setResult(await resumeService.analyze(studentId, target));
+    } catch (e: any) {
+      setError(e?.message || 'Analysis failed.');
+    } finally {
+      setBusy(false);
+    }
   };
 
-  const runAnalysis = () => {
-    setIsAnalyzing(true);
-    setTimeout(() => {
-      setAnalysisResult(evaluateResumeQuality(student));
-      setIsAnalyzing(false);
-    }, 900);
-  };
+  const scoreColor = (n: number) => (n >= 75 ? 'text-success' : n >= 55 ? 'text-warning' : 'text-danger');
 
-  const getScoreColor = (score: number) => {
-    if (score >= 80) return 'text-success';
-    if (score >= 65) return 'text-warning';
-    return 'text-danger';
-  };
-
-  const getProgressBarClass = (score: number) => {
-    if (score >= 80) return 'bg-success';
-    if (score >= 65) return 'bg-warning';
-    return 'bg-danger';
-  };
+  if (!studentId) {
+    return <div className="py-4 text-muted small">Log in as a student to analyze your resume.</div>;
+  }
 
   return (
     <div className="py-2">
-      {/* TAB HEADER */}
-      <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-3 border-bottom border-2 border-light">
-        <div>
-          <span className="badge-pill-yellow mb-2 d-inline-block">AI Diagnostic Engine</span>
-          <h4 className="fw-bolder mb-1 text-dark" style={{ color: '#0F4A37' }}>
-            Resume Strength Analyzer
-          </h4>
-          <p className="text-muted small mb-0">
-            Evaluate your resume and discover how effectively it showcases your skills, projects and experience.
-          </p>
-        </div>
-        <div className="mt-3 mt-md-0">
-          <button
-            className="nexus-btn-primary py-2 px-3 small"
-            onClick={runAnalysis}
-            disabled={isAnalyzing}
-          >
-            {isAnalyzing ? 'Analyzing Document...' : '🔄 Re-Run Full Analysis'}
-          </button>
-        </div>
+      <div className="mb-4 pb-3 border-bottom border-2 border-light">
+        <span className="badge-pill-yellow mb-2 d-inline-block">ATS Resume Scanner</span>
+        <h4 className="fw-bolder mb-1" style={{ color: '#0F4A37' }}>Resume Analyzer</h4>
+        <p className="text-muted small mb-0">
+          Upload your PDF resume and see how an Applicant Tracking System would read it, what keywords are missing and what to fix.
+        </p>
       </div>
 
-      {/* UPLOAD & FILE METADATA CARD */}
-      <div className="row g-4 mb-4">
+      {error && <div className="alert alert-danger border-2 border-dark rounded-3 small">{error}</div>}
+
+      <div className="row g-3">
         <div className="col-lg-5">
-          <div
-            className={`p-4 rounded-4 border-2 text-center h-100 d-flex flex-column justify-content-center ${
-              isDragging ? 'border-success bg-light' : 'border-dashed border-dark bg-white'
-            }`}
-            style={{ borderStyle: 'dashed', cursor: 'pointer', transition: 'all 0.2s ease' }}
-            onDragOver={(e) => {
-              e.preventDefault();
-              setIsDragging(true);
-            }}
-            onDragLeave={() => setIsDragging(false)}
-            onDrop={(e) => {
-              e.preventDefault();
-              setIsDragging(false);
-              if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-                handleFileUpload(e.dataTransfer.files[0]);
-              }
-            }}
-            onClick={() => document.getElementById('resume-analyzer-file-input')?.click()}
-          >
+          <div className="nexus-card p-3 mb-3">
+            <h6 className="fw-bold">1. Your resume (PDF, max 5 MB)</h6>
+            {info ? (
+              <div className="small mb-2">
+                <strong>{info.fileName}</strong> <span className="text-muted">({Math.round(info.sizeBytes / 1024)} KB)</span>
+              </div>
+            ) : (
+              <div className="small text-muted mb-2">No resume uploaded yet.</div>
+            )}
             <input
-              id="resume-analyzer-file-input"
+              ref={fileRef}
               type="file"
-              accept="application/pdf"
-              style={{ display: 'none' }}
-              onChange={(e) => {
-                if (e.target.files && e.target.files[0]) {
-                  handleFileUpload(e.target.files[0]);
-                }
-              }}
+              accept="application/pdf,.pdf"
+              className="d-none"
+              onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])}
             />
-            <div className="fs-1 mb-2">📑</div>
-            <h6 className="fw-bold mb-1 text-dark">Drag & Drop Resume (PDF)</h6>
-            <p className="text-muted small mb-3">or browse from your computer (Max 5MB)</p>
-            <span className="nexus-btn-outline mx-auto py-1 px-3 small">Choose PDF File</span>
+            <button className="nexus-btn-outline" disabled={busy} onClick={() => fileRef.current?.click()}>
+              {info ? 'Replace PDF' : 'Upload PDF'}
+            </button>
           </div>
-          {uploadError && (
-            <div className="alert alert-danger border-2 border-dark rounded-3 small mt-2 py-2">
-              ⚠️ {uploadError}
+
+          <div className="nexus-card p-3">
+            <h6 className="fw-bold">2. What are you applying for?</h6>
+            <select className="form-select nexus-input mb-2" value={mode} onChange={(e) => setMode(e.target.value as TargetMode)}>
+              <option value="general">General check (no specific job)</option>
+              <option value="campus">A campus placement job</option>
+              <option value="role">A role I type (e.g. Java Developer)</option>
+              <option value="description">A pasted job description</option>
+            </select>
+            {mode === 'campus' && (
+              <select className="form-select nexus-input mb-2" value={jobId} onChange={(e) => setJobId(Number(e.target.value))}>
+                {jobs.map((j) => (
+                  <option key={j.id} value={j.id}>
+                    {j.title} - {j.companyName}
+                  </option>
+                ))}
+              </select>
+            )}
+            {(mode === 'role' || mode === 'description') && (
+              <input
+                className="form-control nexus-input mb-2"
+                placeholder="Target role, e.g. Backend Developer"
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+              />
+            )}
+            {mode === 'description' && (
+              <textarea
+                className="form-control nexus-input mb-2"
+                rows={6}
+                placeholder="Paste the job description here"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              />
+            )}
+            <button className="nexus-btn-primary" disabled={busy || !info} onClick={analyze}>
+              {busy ? 'Working...' : 'Analyze my resume'}
+            </button>
+          </div>
+        </div>
+
+        <div className="col-lg-7">
+          {!result && (
+            <div className="nexus-card p-4 text-muted small">
+              Your score, keyword gaps and fixes will appear here. The analysis runs on the server from your stored PDF.
+            </div>
+          )}
+          {result && !result.readable && (
+            <div className="alert alert-warning border-2 border-dark rounded-3 small">{result.summary}</div>
+          )}
+          {result && result.readable && (
+            <div className="nexus-card p-4">
+              <div className="d-flex align-items-center gap-3 mb-3">
+                <div className={`display-4 fw-bolder ${scoreColor(result.score)}`}>{result.score}</div>
+                <div>
+                  <div className="fw-bold">{result.grade}</div>
+                  <div className="small text-muted">out of 100{result.target ? ` for "${result.target}"` : ''}</div>
+                </div>
+              </div>
+
+              {result.breakdown.map((b) => (
+                <div key={b.category} className="mb-2">
+                  <div className="d-flex justify-content-between small fw-bold">
+                    <span>{b.category}</span>
+                    <span>{b.points}/{b.max}</span>
+                  </div>
+                  <div className="progress" style={{ height: 8 }}>
+                    <div className="progress-bar bg-success" style={{ width: `${(b.points / b.max) * 100}%` }} />
+                  </div>
+                  <div className="small text-muted">{b.detail}</div>
+                </div>
+              ))}
+
+              {!!result.missingKeywords?.length && (
+                <div className="mt-3">
+                  <div className="fw-bold small mb-1">Missing keywords</div>
+                  {result.missingKeywords.map((k) => (
+                    <span key={k} className="badge-pill-red me-1 mb-1 d-inline-block">{k}</span>
+                  ))}
+                </div>
+              )}
+              {!!result.matchedKeywords?.length && (
+                <div className="mt-3">
+                  <div className="fw-bold small mb-1">Matched keywords</div>
+                  {result.matchedKeywords.map((k) => (
+                    <span key={k} className="badge-pill-green me-1 mb-1 d-inline-block">{k}</span>
+                  ))}
+                </div>
+              )}
+
+              <div className="mt-3">
+                <div className="fw-bold small mb-1">What to improve</div>
+                <ul className="small mb-0">
+                  {result.suggestions.length === 0 && <li>Nothing major. Keep your resume tailored to each job.</li>}
+                  {result.suggestions.map((s, i) => (
+                    <li key={i}>{s}</li>
+                  ))}
+                </ul>
+              </div>
+
+              {result.aiFeedback && (
+                <div className="mt-3 p-3 rounded-3 border border-2 border-dark small" style={{ backgroundColor: '#F8FAF7' }}>
+                  <div className="fw-bold mb-1">AI feedback</div>
+                  {result.aiFeedback}
+                </div>
+              )}
+              <div className="small text-muted mt-3">
+                Scored with NEXUS's built-in rule-based ATS engine. The score is an estimate, not what any single employer's system will output.
+              </div>
             </div>
           )}
         </div>
-
-        {/* ACTIVE FILE AND EXTRACTION SUMMARY */}
-        <div className="col-lg-7">
-          <div className="nexus-card p-4 h-100">
-            <h6 className="fw-bolder mb-3 text-dark d-flex justify-content-between align-items-center">
-              <span>Active Target Resume</span>
-              <Badge variant="green">Verified Student PDF</Badge>
-            </h6>
-
-            {activeFile ? (
-              <div>
-                <div
-                  className="p-3 rounded-3 border border-2 border-dark d-flex align-items-center justify-content-between mb-3"
-                  style={{ backgroundColor: '#F8FAF7' }}
-                >
-                  <div className="d-flex align-items-center gap-3" style={{ minWidth: 0 }}>
-                    <div
-                      className="p-2 rounded-2 border border-2 border-dark text-center flex-shrink-0"
-                      style={{ backgroundColor: '#fee2e2', width: '42px', height: '42px' }}
-                    >
-                      <span className="fw-bold text-danger small">PDF</span>
-                    </div>
-                    <div style={{ minWidth: 0 }}>
-                      <div className="fw-bold text-dark text-truncate" style={{ fontSize: '0.92rem' }}>
-                        {activeFile.name}
-                      </div>
-                      <small className="text-muted">Size: {activeFile.size} • Extracted successfully</small>
-                    </div>
-                  </div>
-                  <Badge variant="lilac">ATS Ready</Badge>
-                </div>
-
-                <div className="row g-2 small text-muted">
-                  <div className="col-6">
-                    <span className="fw-bold text-dark">Technical Skills Identified:</span> {student.skills?.length || 8}
-                  </div>
-                  <div className="col-6">
-                    <span className="fw-bold text-dark">Degree Track:</span> {student.branch || 'CSE'}
-                  </div>
-                  <div className="col-6">
-                    <span className="fw-bold text-dark">Academic Score:</span> {student.cgpa || 8.92} CGPA
-                  </div>
-                  <div className="col-6">
-                    <span className="fw-bold text-dark">Format:</span> Single-Column ATS
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div className="text-center py-4 text-muted small">
-                No resume selected yet. Upload a PDF or attach one in your profile.
-              </div>
-            )}
-          </div>
-        </div>
       </div>
-
-      {/* LOADING STATE */}
-      {isAnalyzing && (
-        <div className="nexus-card p-5 text-center my-4">
-          <div className="spinner-border text-success mb-3" role="status">
-            <span className="visually-hidden">Loading...</span>
-          </div>
-          <h5 className="fw-bold text-dark">Analyzing Resume Architecture...</h5>
-          <p className="text-muted small mb-0">
-            Extracting technical skills, verifying project descriptions, parsing academic achievements, and checking ATS compliance.
-          </p>
-        </div>
-      )}
-
-      {/* ANALYSIS RESULTS DASHBOARD */}
-      {!isAnalyzing && analysisResult && (
-        <div>
-          {/* OVERALL STRENGTH HERO */}
-          <div
-            className="p-4 rounded-4 border border-2 border-dark mb-4 text-white"
-            style={{
-              backgroundColor: '#0F4A37',
-              boxShadow: '4px 4px 0px #1E293B',
-              backgroundImage: 'radial-gradient(circle at 95% 15%, rgba(254, 224, 84, 0.2) 0%, transparent 60%)'
-            }}
-          >
-            <div className="row align-items-center">
-              <div className="col-md-3 text-center border-end border-white border-opacity-25 pb-3 pb-md-0">
-                <small className="text-white-50 fw-bold text-uppercase d-block mb-1">
-                  Overall Resume Score
-                </small>
-                <div
-                  className="nexus-score-circle mb-2"
-                  style={{
-                    backgroundColor: '#FEE054',
-                    width: '124px',
-                    height: '124px',
-                    minWidth: '124px',
-                    minHeight: '124px'
-                  }}
-                >
-                  <div className="d-flex align-items-baseline justify-content-center">
-                    <span className="circle-value" style={{ fontSize: '1.9rem' }}>
-                      {analysisResult.overallScore}
-                    </span>
-                    <span className="text-dark-50 fw-bold small ms-1">/100</span>
-                  </div>
-                  <span className="circle-label" style={{ fontSize: '0.62rem' }}>
-                    OVERALL SCORE
-                  </span>
-                </div>
-                <div className="mt-2">
-                  <span className="badge-pill-yellow text-dark small">
-                    {analysisResult.overallScore >= 80 ? '⭐ Placement Competitive' : 'Solid Foundation'}
-                  </span>
-                </div>
-              </div>
-
-              <div className="col-md-9 ps-md-4 mt-3 mt-md-0">
-                <h5 className="fw-bolder mb-1 text-white">Resume Diagnostic Summary</h5>
-                <p className="text-white-50 small mb-3">
-                  This score evaluates how completely and persuasively your resume presents your technical qualifications to automated Applicant Tracking Systems (ATS) and corporate recruiters.
-                </p>
-                <div className="d-flex flex-wrap gap-2">
-                  <span className="badge-pill-green">✓ High Academic Standing</span>
-                  <span className="badge-pill-lilac">✓ Core Stack Present</span>
-                  <span className="badge-pill-yellow">⚡ Action: Add Quantified Metrics</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* INDIVIDUAL CATEGORY SCORES */}
-          <h5 className="fw-bolder mb-3 text-dark" style={{ color: '#0F4A37' }}>
-            Score Breakdown by Dimension
-          </h5>
-          <div className="row g-3 mb-4">
-            {Object.entries(analysisResult.categories).map(([key, cat]) => {
-              const label = key
-                .replace(/([A-Z])/g, ' $1')
-                .replace(/^./, (str) => str.toUpperCase());
-              return (
-                <div key={key} className="col-md-6 col-lg-4">
-                  <div className="nexus-card p-3 h-100">
-                    <div className="d-flex justify-content-between align-items-center mb-1">
-                      <span className="fw-bold small text-dark">{label}</span>
-                      <span className={`fw-bolder ${getScoreColor(cat.score)}`}>
-                        {cat.score} / 100
-                      </span>
-                    </div>
-                    <div className="progress mb-2" style={{ height: '7px' }}>
-                      <div
-                        className={`progress-bar ${getProgressBarClass(cat.score)}`}
-                        role="progressbar"
-                        style={{ width: `${cat.score}%` }}
-                      ></div>
-                    </div>
-                    <small className="text-muted d-block" style={{ fontSize: '0.78rem', lineHeight: 1.35 }}>
-                      {cat.feedback}
-                    </small>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* STRENGTHS AND WEAKNESSES 2-COLUMN */}
-          <div className="row g-4 mb-4">
-            {/* Strengths */}
-            <div className="col-lg-6">
-              <div className="nexus-card p-4 h-100">
-                <h6 className="fw-bolder mb-3 text-dark d-flex align-items-center gap-2">
-                  <span className="badge-pill-green">✓</span>
-                  <span>Highlighted Strengths</span>
-                </h6>
-                <div className="d-flex flex-column gap-2">
-                  {analysisResult.strengths.map((s, idx) => (
-                    <div key={idx} className="p-2 rounded-3 bg-light border border-secondary-subtle small d-flex gap-2">
-                      <span className="text-success fw-bold">✓</span>
-                      <span className="text-dark">{s}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Weaknesses */}
-            <div className="col-lg-6">
-              <div className="nexus-card p-4 h-100">
-                <h6 className="fw-bolder mb-3 text-dark d-flex align-items-center gap-2">
-                  <span className="badge-pill-yellow">⚠️</span>
-                  <span>Missing Details & Weaknesses</span>
-                </h6>
-                <div className="d-flex flex-column gap-2">
-                  {analysisResult.weaknesses.map((w, idx) => (
-                    <div key={idx} className="p-2 rounded-3 bg-light border border-secondary-subtle small d-flex gap-2">
-                      <span className="text-warning fw-bold">✕</span>
-                      <span className="text-dark">{w}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* ACTIONABLE RECOMMENDATIONS */}
-          <div className="nexus-card p-4">
-            <h6 className="fw-bolder mb-3 text-dark d-flex align-items-center gap-2">
-              <span>💡</span>
-              <span>Specific Recommendations for Improvement</span>
-            </h6>
-            <div className="row g-3">
-              {analysisResult.actionableRecommendations.map((rec, idx) => (
-                <div key={idx} className="col-md-6">
-                  <div
-                    className="p-3 rounded-3 border border-2 border-dark h-100"
-                    style={{ backgroundColor: '#F8FAF7' }}
-                  >
-                    <div className="fw-bold small text-dark mb-1">Recommendation #{idx + 1}</div>
-                    <p className="text-muted small mb-0" style={{ lineHeight: 1.45 }}>
-                      {rec}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

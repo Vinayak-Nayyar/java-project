@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useAuth, DEFAULT_MOCK_STUDENT } from '../../context/AuthContext';
+import { useAuth, GUEST_STUDENT } from '../../context/AuthContext';
 import {
   TARGET_ROLES,
   generateRoadmap,
@@ -15,7 +15,7 @@ export const LearningRoadmapTab: React.FC<LearningRoadmapTabProps> = ({
   initialRoleId = 'backend-dev'
 }) => {
   const { user } = useAuth();
-  const student = (user && user.role === 'STUDENT') ? user : DEFAULT_MOCK_STUDENT;
+  const student = (user && user.role === 'STUDENT') ? user : GUEST_STUDENT;
 
   const [selectedRoleId, setSelectedRoleId] = useState<string>(initialRoleId);
   const [completedTaskIds, setCompletedTaskIds] = useState<string[]>([]);

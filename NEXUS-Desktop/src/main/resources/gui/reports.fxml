@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.nexus.desktop.controller.ReportController"
+      stylesheets="@styles.css">
+
+    <padding>
+        <Insets top="24" right="28" bottom="24" left="28"/>
+    </padding>
+
+    <!-- Header Section -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Placement Reports &amp; Institutional Analytics" styleClass="page-title"/>
+            <Label text="Download official audit-ready CSV reports for accreditation and administrative review."
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <ProgressIndicator fx:id="loadingIndicator" prefWidth="18" prefHeight="18"/>
+            <Button text="🔄 Refresh Metrics" onAction="#loadReportMetrics" styleClass="btn-primary"/>
+        </HBox>
+    </HBox>
+
+    <!-- Executive Summary Card -->
+    <VBox spacing="16" styleClass="card">
+        <Label text="Executive Recruitment Performance Indicators" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+
+        <GridPane hgap="24" vgap="16">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33.3"/>
+                <ColumnConstraints percentWidth="33.3"/>
+                <ColumnConstraints percentWidth="33.3"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-background-color: #F8FAFC; -fx-padding: 12; -fx-background-radius: 8;">
+                <Label text="Total Registered Candidates" styleClass="card-title"/>
+                <Label fx:id="totalStudentsLabel" text="0" styleClass="card-value"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1" style="-fx-background-color: #F8FAFC; -fx-padding: 12; -fx-background-radius: 8;">
+                <Label text="Active Campus Drives" styleClass="card-title"/>
+                <Label fx:id="totalDrivesLabel" text="0" styleClass="card-value"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="2" style="-fx-background-color: #F8FAFC; -fx-padding: 12; -fx-background-radius: 8;">
+                <Label text="Placement Success Rate" styleClass="card-title"/>
+                <Label fx:id="placementRateLabel" text="0.0%" styleClass="card-value" style="-fx-text-fill: #10B981;"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-background-color: #F8FAFC; -fx-padding: 12; -fx-background-radius: 8;">
+                <Label text="Total Applications Submitted" styleClass="card-title"/>
+                <Label fx:id="totalAppsLabel" text="0" styleClass="card-value"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="1" style="-fx-background-color: #F8FAFC; -fx-padding: 12; -fx-background-radius: 8;">
+                <Label text="Accepted Job Offers" styleClass="card-title"/>
+                <Label fx:id="totalOffersLabel" text="0" styleClass="card-value"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="2" style="-fx-background-color: #F8FAFC; -fx-padding: 12; -fx-background-radius: 8;">
+                <Label text="Average CTC Package" styleClass="card-title"/>
+                <Label fx:id="avgPackageLabel" text="0.00 LPA" styleClass="card-value"/>
+            </VBox>
+        </GridPane>
+    </VBox>
+
+    <!-- Export Action Cards -->
+    <VBox spacing="14" styleClass="card" VBox.vgrow="ALWAYS">
+        <Label text="One-Click Official CSV Data Exports" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+        <Label text="Generate standard UTF-8 CSV spreadsheets formatted with column headers and escaped commas."
+               style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+
+        <VBox spacing="10">
+            <HBox alignment="CENTER_LEFT" spacing="16" style="-fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-padding: 12;">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Campus Placement Drives Register" style="-fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                    <Label text="Export all company drives, packages, vacancies, eligible branches, and deadlines." style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+                </VBox>
+                <Button text="📥 Export Drives CSV" onAction="#handleExportDrives" styleClass="btn-primary"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="16" style="-fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-padding: 12;">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Candidate Applications Pipeline Report" style="-fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                    <Label text="Export applicant dossiers including roll numbers, CGPA, job roles, and status." style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+                </VBox>
+                <Button text="📥 Export Applications CSV" onAction="#handleExportApplications" styleClass="btn-primary"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="16" style="-fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-padding: 12;">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Enrolled Students Master Register" style="-fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                    <Label text="Export complete student profiles, roll numbers, branches, CGPA, and contact emails." style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+                </VBox>
+                <Button text="📥 Export Students CSV" onAction="#handleExportStudents" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</VBox>

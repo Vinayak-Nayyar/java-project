@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { jobService } from '../services/jobService';
 import { applicationService } from '../services/applicationService';
-import { useAuth, DEFAULT_MOCK_STUDENT } from '../context/AuthContext';
+import { useAuth, GUEST_STUDENT } from '../context/AuthContext';
 import { JobCard } from '../components/JobCard';
 import { JobApplicationModal } from '../components/JobApplicationModal';
 import { Job } from '../types/Job';
 
 export const BrowseJobsPage: React.FC = () => {
   const { user } = useAuth();
-  const currentStudent = (user && user.role === 'STUDENT') ? user : DEFAULT_MOCK_STUDENT;
+  const currentStudent = (user && user.role === 'STUDENT') ? user : GUEST_STUDENT;
 
   const [jobs, setJobs] = useState<Job[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -39,7 +39,7 @@ export const BrowseJobsPage: React.FC = () => {
     try {
       if (eligibleOnly) {
         // Fetch only eligible jobs for student
-        const studentId = currentStudent.id || 3;
+        const studentId = currentStudent.studentId ?? 0;
         const data = await jobService.getEligibleJobs(studentId);
         let filtered = data;
         if (searchTerm) {
@@ -90,7 +90,7 @@ export const BrowseJobsPage: React.FC = () => {
 
     // Resolve authoritative student ID:
     // If studentId is set, use it; otherwise fallback to currentStudent.id or 1
-    const studentId = currentStudent.studentId || (currentStudent.role === 'STUDENT' ? currentStudent.id : 1);
+    const studentId = currentStudent.studentId ?? 0;
     const userId = currentStudent.id;
     const res = await applicationService.applyJob(studentId, targetJob.id, userId);
 
@@ -141,7 +141,7 @@ export const BrowseJobsPage: React.FC = () => {
         <div className="col-lg-7" style={{ minWidth: 0 }}>
           <div className="d-flex align-items-center gap-2 mb-3 flex-wrap">
             <span className="badge-pill-yellow">🚀 Placement Season Active</span>
-            <span className="badge-pill-green">Spring Boot + MySQL Connected</span>
+            <span className="badge-pill-green">Verified Recruitment Partners</span>
             {eligibleOnly && (
               <span className="badge-pill-lilac">🎯 Eligible Openings Only</span>
             )}

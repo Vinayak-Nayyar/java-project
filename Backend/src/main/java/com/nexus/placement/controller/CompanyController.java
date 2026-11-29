@@ -18,7 +18,6 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/companies")
-@CrossOrigin(origins = "*")
 public class CompanyController {
     private final CompanyDAO companyDAO = new CompanyDAOImpl();
 

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14" style="-fx-background-color: #FFFFFF;" prefWidth="520"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.nexus.desktop.controller.AddJobModalController"
+      stylesheets="@styles.css">
+
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <!-- Header -->
+    <VBox spacing="4">
+        <Label text="Post New Campus Placement Drive" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+        <Label text="Publish an approved institutional recruitment opportunity for eligible students."
+               style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Form Grid -->
+    <GridPane hgap="12" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="140"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <!-- Company -->
+        <Label text="Partner Company:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: 600;"/>
+        <ComboBox fx:id="companyComboBox" promptText="Select Hiring Partner" maxWidth="Double.MAX_VALUE"
+                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <!-- Title -->
+        <Label text="Job Designation:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: 600;"/>
+        <TextField fx:id="titleField" promptText="e.g. Software Development Engineer - I"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <!-- Job Type & Salary -->
+        <Label text="Employment Type:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: 600;"/>
+        <HBox spacing="10" GridPane.rowIndex="2" GridPane.columnIndex="1">
+            <ComboBox fx:id="jobTypeComboBox" prefWidth="140"/>
+            <TextField fx:id="salaryField" promptText="CTC (LPA), e.g. 14.50" HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <!-- Location & Vacancies -->
+        <Label text="Location &amp; Openings:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: 600;"/>
+        <HBox spacing="10" GridPane.rowIndex="3" GridPane.columnIndex="1">
+            <TextField fx:id="locationField" promptText="e.g. Bengaluru, Remote" HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="vacanciesField" promptText="Vacancies" prefWidth="100" text="5"/>
+        </HBox>
+
+        <!-- Academic Criteria -->
+        <Label text="Eligibility Criteria:" GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-font-weight: 600;"/>
+        <HBox spacing="10" GridPane.rowIndex="4" GridPane.columnIndex="1">
+            <TextField fx:id="minCgpaField" promptText="Min CGPA" prefWidth="100" text="7.0"/>
+            <TextField fx:id="branchField" promptText="Eligible Branches (e.g. CSE, IT, ECE)" HBox.hgrow="ALWAYS" text="CSE, IT, ECE"/>
+        </HBox>
+
+        <!-- Deadline -->
+        <Label text="Application Deadline:" GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-font-weight: 600;"/>
+        <DatePicker fx:id="deadlinePicker" maxWidth="Double.MAX_VALUE"
+                    GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <!-- Description -->
+        <Label text="Job Description:" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-font-weight: 600;"/>
+        <TextArea fx:id="descriptionArea" promptText="Brief role description, key tech stack, and responsibilities..."
+                  prefRowCount="3" wrapText="true"
+                  GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Status Alert Label -->
+    <HBox alignment="CENTER_LEFT" spacing="8">
+        <ProgressIndicator fx:id="progressIndicator" prefWidth="16" prefHeight="16"/>
+        <Label fx:id="statusLabel" text="" style="-fx-font-size: 11px; -fx-text-fill: #DC2626;" wrapText="true"/>
+    </HBox>
+
+    <!-- Action Buttons -->
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancel" styleClass="btn-secondary"/>
+        <Button fx:id="submitButton" text="Publish Drive 🚀" onAction="#handleSubmit" styleClass="btn-primary"/>
+    </HBox>
+</VBox>

@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth, DEFAULT_MOCK_STUDENT } from '../context/AuthContext';
+import { useAuth, GUEST_STUDENT } from '../context/AuthContext';
 import { applicationService } from '../services/applicationService';
 import { Application } from '../types/Application';
 
 export const MyApplicationsPage: React.FC = () => {
   const { user } = useAuth();
-  const currentStudent = (user && user.role === 'STUDENT') ? user : DEFAULT_MOCK_STUDENT;
+  const currentStudent = (user && user.role === 'STUDENT') ? user : GUEST_STUDENT;
 
   const [applications, setApplications] = useState<Application[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -16,7 +16,7 @@ export const MyApplicationsPage: React.FC = () => {
     setIsLoading(true);
     setFetchError(null);
     try {
-      const studentId = currentStudent.id || 3;
+      const studentId = currentStudent.studentId ?? 0;
       const data = await applicationService.getStudentApplications(studentId);
       setApplications(data);
     } catch (err: any) {
@@ -130,7 +130,7 @@ export const MyApplicationsPage: React.FC = () => {
             <div className="spinner-border text-success mb-2" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
-            <div className="text-muted small">Loading applications from MySQL database...</div>
+            <div className="text-muted small">Loading applications...</div>
           </div>
         ) : applications.length > 0 ? (
           <div className="table-responsive">

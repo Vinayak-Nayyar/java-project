@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane fx:id="rootPane" prefHeight="780" prefWidth="1240"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.nexus.desktop.controller.MainShellController"
+            stylesheets="@../css/main.css, @../css/dashboard.css, @../css/components.css">
+
+    <!-- Top App Bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-width: 0 0 1 0; -fx-padding: 12 24 12 24;">
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label fx:id="viewTitleLabel" text="NEXUS Placement Management"
+                       style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+                <Label fx:id="viewSubtitleLabel" text="Connected to live Spring Boot REST API &amp; MySQL"
+                       style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+            </VBox>
+
+            <!-- Status Indicator -->
+            <HBox alignment="CENTER" spacing="6" style="-fx-background-color: #ECFDF5; -fx-padding: 6 12 6 12; -fx-background-radius: 20; -fx-border-color: #A7F3D0; -fx-border-radius: 20;">
+                <Circle radius="4" fill="#10B981"/>
+                <Label text="MySQL &amp; Spring Boot Online" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #065F46;"/>
+            </HBox>
+
+            <!-- User Badge -->
+            <VBox alignment="CENTER_RIGHT" spacing="2">
+                <Label fx:id="userNameLabel" text="Student User" style="-fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+                <Label fx:id="userSubLabel" text="STUDENT • student@nexus.edu" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+            </VBox>
+
+            <!-- Sign Out Button -->
+            <Button text="Sign Out ↗" onAction="#handleLogout" styleClass="btn-secondary"
+                    style="-fx-font-size: 11px; -fx-padding: 6 12 6 12;"/>
+        </HBox>
+    </top>
+
+    <!-- Dynamic Sidebar -->
+    <left>
+        <VBox fx:id="sidebarContainer" prefWidth="250" maxWidth="250" spacing="6"
+              style="-fx-background-color: #0F4A37; -fx-padding: 20 12 20 12;">
+            <!-- Brand -->
+            <VBox spacing="2" style="-fx-padding: 0 8 16 8;">
+                <Label text="NEXUS" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+                <Label text="CAREER PORTAL" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #FEE054; -fx-letter-spacing: 2px;"/>
+            </VBox>
+
+            <!-- Navigation Buttons Container -->
+            <VBox fx:id="navButtonsBox" spacing="4" VBox.vgrow="ALWAYS"/>
+
+            <!-- Footer in Sidebar -->
+            <VBox spacing="2" style="-fx-padding: 10 8 0 8;">
+                <Label text="NEXUS JavaFX Client v1.0" style="-fx-font-size: 10px; -fx-text-fill: #94A3B8;"/>
+                <Label text="Pure Java • REST API Client" style="-fx-font-size: 10px; -fx-text-fill: #6EE7B7;"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- Main View Stack -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #F5F7F8;"/>
+    </center>
+</BorderPane>

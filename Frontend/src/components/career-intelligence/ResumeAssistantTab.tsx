@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth, DEFAULT_MOCK_STUDENT } from '../../context/AuthContext';
+import { useAuth, GUEST_STUDENT } from '../../context/AuthContext';
 
 export interface ResumeSuggestion {
   id: string;
@@ -52,7 +52,7 @@ const DEFAULT_SUGGESTIONS: ResumeSuggestion[] = [
 
 export const ResumeAssistantTab: React.FC = () => {
   const { user } = useAuth();
-  const student = (user && user.role === 'STUDENT') ? user : DEFAULT_MOCK_STUDENT;
+  const student = (user && user.role === 'STUDENT') ? user : GUEST_STUDENT;
 
   // View state: 'initial' | 'analyzing' | 'results'
   const [viewState, setViewState] = useState<'initial' | 'analyzing' | 'results'>('initial');

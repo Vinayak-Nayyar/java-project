@@ -21,6 +21,23 @@ export class ApiError extends Error {
   }
 }
 
+export const TOKEN_KEY = 'nexus_auth_token';
+export const UNAUTHORIZED_EVENT = 'nexus:unauthorized';
+
+export function getAuthToken(): string | null {
+  try {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** Headers carrying the login token, for code that calls fetch directly. */
+export function authHeaders(extra: Record<string, string> = {}): Record<string, string> {
+  const token = getAuthToken();
+  return token ? { ...extra, Authorization: `Bearer ${token}` } : extra;
+}
+
 interface RequestOptions extends RequestInit {
   params?: Record<string, string | number | boolean | undefined | null>;
 }
@@ -43,10 +60,12 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
     }
   }
 
-  const defaultHeaders: HeadersInit = {
-    'Content-Type': 'application/json',
+  const isForm = typeof FormData !== 'undefined' && restOptions.body instanceof FormData;
+  const defaultHeaders: Record<string, string> = {
+    ...(isForm ? {} : { 'Content-Type': 'application/json' }),
     Accept: 'application/json',
-    ...headers
+    ...authHeaders(),
+    ...((headers as Record<string, string>) || {})
   };
 
   try {
@@ -62,6 +81,11 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
       data = await response.json();
     } else {
       data = await response.text();
+    }
+
+    if (response.status === 401 && getAuthToken()) {
+      // Token expired or invalid: drop the session so the UI sends the user to login.
+      window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
     }
 
     if (!response.ok) {
@@ -92,14 +116,14 @@ export const api = {
   post: <T>(endpoint: string, body?: any, options?: RequestOptions) =>
     request<T>(endpoint, {
       method: 'POST',
-      body: body ? JSON.stringify(body) : undefined,
+      body: body instanceof FormData ? body : body !== undefined ? JSON.stringify(body) : undefined,
       ...options
     }),
 
   put: <T>(endpoint: string, body?: any, options?: RequestOptions) =>
     request<T>(endpoint, {
       method: 'PUT',
-      body: body ? JSON.stringify(body) : undefined,
+      body: body instanceof FormData ? body : body !== undefined ? JSON.stringify(body) : undefined,
       ...options
     }),
 

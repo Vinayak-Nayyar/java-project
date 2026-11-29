@@ -1,7 +1,5 @@
 package com.nexus.placement.controller;
 
-import com.nexus.placement.dao.SkillDAO;
-import com.nexus.placement.dao.SkillDAOImpl;
 import com.nexus.placement.model.Skill;
 import com.nexus.placement.model.Student;
 import com.nexus.placement.service.StudentService;
@@ -14,10 +12,8 @@ import java.util.*;
 // Maps to /api/students and /api/skills.
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "*")
 public class StudentController {
     private final StudentService studentService = new StudentService();
-    private final SkillDAO skillDAO = new SkillDAOImpl();
 
     // Retrieves all student records.
     @GetMapping("/students")
@@ -43,7 +39,7 @@ public class StudentController {
     // Retrieves the predefined skill catalogue.
     @GetMapping("/skills")
     public ResponseEntity<Map<String, Object>> getSkillsCatalogue() {
-        List<Skill> skills = skillDAO.findAll();
+        List<Skill> skills = studentService.getSkillsCatalogue();
         Map<String, Object> resp = new LinkedHashMap<>();
         resp.put("status", "SUCCESS");
         resp.put("total", skills.size());

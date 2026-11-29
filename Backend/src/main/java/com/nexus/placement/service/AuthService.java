@@ -6,6 +6,7 @@ import com.nexus.placement.dao.UserDAO;
 import com.nexus.placement.dao.UserDAOImpl;
 import com.nexus.placement.model.Student;
 import com.nexus.placement.model.User;
+import com.nexus.placement.security.TokenService;
 import com.nexus.placement.util.AppLogger;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -24,12 +25,20 @@ public class AuthService {
     private final StudentDAO studentDAO = new StudentDAOImpl();
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
+    /** Convenience overload without an invite code (students only). */
+    public Map<String, Object> register(String name, String email, String plainPassword,
+                                        String role, String phone, String branch,
+                                        BigDecimal cgpa, Integer graduationYear, String rollNumber) {
+        return register(name, email, plainPassword, role, phone, branch, cgpa, graduationYear, rollNumber, null);
+    }
+
     /**
      * Registers a new user (STUDENT or ADMIN) with BCrypt-hashed password.
      */
     public Map<String, Object> register(String name, String email, String plainPassword,
                                         String role, String phone, String branch,
-                                        BigDecimal cgpa, Integer graduationYear, String rollNumber) {
+                                        BigDecimal cgpa, Integer graduationYear, String rollNumber,
+                                        String inviteCode) {
         Map<String, Object> response = new LinkedHashMap<>();
 
         // Validation
@@ -54,6 +63,48 @@ public class AuthService {
         String normalizedRole = (role != null && role.equalsIgnoreCase("ADMIN")) ? "ADMIN" : "STUDENT";
         String normalizedEmail = email.trim().toLowerCase();
 
+        // Admin accounts can only be created with the private invite code set by the deployer.
+        if ("ADMIN".equals(normalizedRole)) {
+            String expected = System.getenv("NEXUS_ADMIN_INVITE_CODE");
+            if (expected == null || expected.isBlank() || inviteCode == null
+                    || !java.security.MessageDigest.isEqual(
+                            expected.trim().getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                            inviteCode.trim().getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
+                AppLogger.warning("[AuthService] Admin registration rejected (missing/invalid invite code): " + normalizedEmail);
+                response.put("success", false);
+                response.put("message", "Administrator accounts need a valid invite code.");
+                return response;
+            }
+        } else {
+            // Students must use the institutional email domain (configurable).
+            String domain = System.getenv().getOrDefault("NEXUS_ALLOWED_EMAIL_DOMAIN", "thapar.edu").trim().toLowerCase();
+            if (!domain.isEmpty() && !normalizedEmail.endsWith("@" + domain)) {
+                response.put("success", false);
+                response.put("message", "Please register with your institutional email (@" + domain + ").");
+                return response;
+            }
+            if (rollNumber == null || rollNumber.trim().isEmpty()) {
+                response.put("success", false);
+                response.put("message", "Roll number is required.");
+                return response;
+            }
+            if (branch == null || branch.trim().isEmpty()) {
+                response.put("success", false);
+                response.put("message", "Branch is required.");
+                return response;
+            }
+            if (cgpa == null || cgpa.compareTo(BigDecimal.ZERO) < 0 || cgpa.compareTo(new BigDecimal("10")) > 0) {
+                response.put("success", false);
+                response.put("message", "CGPA is required and must be between 0 and 10.");
+                return response;
+            }
+            if (graduationYear == null || graduationYear < 2000 || graduationYear > 2100) {
+                response.put("success", false);
+                response.put("message", "A valid graduation year is required.");
+                return response;
+            }
+        }
+
         // Check for duplicate email
         if (userDAO.emailExists(normalizedEmail)) {
             AppLogger.warning("[AuthService] Registration rejected: Duplicate email " + normalizedEmail);
@@ -72,16 +123,12 @@ public class AuthService {
             student.setEmail(normalizedEmail);
             student.setPassword(hashedPassword);
             student.setRole("STUDENT");
-            student.setRollNumber(rollNumber != null && !rollNumber.trim().isEmpty()
-                    ? rollNumber.trim()
-                    : "CS" + System.currentTimeMillis() % 100000);
-            student.setBranch(branch != null && !branch.trim().isEmpty() ? branch.trim() : "Computer Science & Engineering");
-            student.setCgpa(cgpa != null ? cgpa : new BigDecimal("8.00"));
-            student.setGraduationYear(graduationYear != null ? graduationYear : 2027);
-            student.setPhone(phone != null ? phone.trim() : "+91-9876543210");
-            student.setCollege("National Institute of Technology, Karnataka");
-            student.setDegree("Bachelor of Technology (B.Tech)");
-            student.setLocation("Bengaluru, Karnataka");
+            student.setRollNumber(rollNumber.trim());
+            student.setBranch(branch.trim());
+            student.setCgpa(cgpa);
+            student.setGraduationYear(graduationYear);
+            student.setPhone(phone != null && !phone.trim().isEmpty() ? phone.trim() : null);
+            // college / degree / location are optional: left empty until the student fills them in.
 
             int generatedStudentId = studentDAO.save(student);
             if (generatedStudentId > 0) {
@@ -89,6 +136,7 @@ public class AuthService {
                 response.put("success", true);
                 response.put("message", "Student registered successfully.");
                 response.put("user", sanitizeUser(student, generatedStudentId));
+                response.put("token", TokenService.getInstance().issue(student.getId(), generatedStudentId, "STUDENT"));
                 return response;
             }
         } else {
@@ -104,6 +152,7 @@ public class AuthService {
                 response.put("success", true);
                 response.put("message", "Administrator account created successfully.");
                 response.put("user", sanitizeUser(admin, -1));
+                response.put("token", TokenService.getInstance().issue(generatedUserId, -1, "ADMIN"));
                 return response;
             }
         }
@@ -153,11 +202,14 @@ public class AuthService {
             Student student = studentDAO.findByUserId(user.getId());
             if (student != null) {
                 response.put("user", sanitizeUser(student, student.getStudentId()));
+                response.put("token", TokenService.getInstance().issue(user.getId(), student.getStudentId(), "STUDENT"));
             } else {
                 response.put("user", sanitizeUser(user, -1));
+                response.put("token", TokenService.getInstance().issue(user.getId(), -1, "STUDENT"));
             }
         } else {
             response.put("user", sanitizeUser(user, -1));
+            response.put("token", TokenService.getInstance().issue(user.getId(), -1, user.getRole().toUpperCase()));
         }
 
         return response;

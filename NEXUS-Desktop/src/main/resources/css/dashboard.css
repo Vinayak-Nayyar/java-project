@@ -1,0 +1,39 @@
+/* ========================================================
+   NEXUS Desktop Design System - dashboard.css
+   ======================================================== */
+
+.card-title {
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #64748B;
+    -fx-text-transform: uppercase;
+}
+
+.card-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F4A37;
+}
+
+.card-desc {
+    -fx-font-size: 11px;
+    -fx-text-fill: #94A3B8;
+}
+
+.hero-banner {
+    -fx-background-color: #0F4A37;
+    -fx-background-radius: 14px;
+    -fx-padding: 24px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 74, 55, 0.3), 12, 0, 0, 4);
+}
+
+.hero-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.hero-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #E2E8F0;
+}

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.nexus.desktop.controller.StudentController"
+      stylesheets="@styles.css">
+
+    <padding>
+        <Insets top="24" right="28" bottom="24" left="28"/>
+    </padding>
+
+    <!-- Header Section -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Registered Student Directory" styleClass="page-title"/>
+            <Label text="Browse enrolled candidate profiles, academic records, and department distributions."
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="👤 View Profile" onAction="#handleViewProfile" styleClass="btn-secondary"/>
+            <Button text="📥 Export CSV" onAction="#handleExportCsv" styleClass="btn-secondary"/>
+            <Button text="🔄 Refresh Directory" onAction="#loadStudents" styleClass="btn-primary"/>
+        </HBox>
+    </HBox>
+
+    <!-- Filter Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="card" style="-fx-padding: 12 16 12 16;">
+        <HBox fx:id="searchContainer" alignment="CENTER_LEFT" spacing="8" HBox.hgrow="ALWAYS"/>
+
+        <ComboBox fx:id="branchFilterCombo" prefWidth="200" promptText="Filter by Department"/>
+        <ComboBox fx:id="cgpaFilterCombo" prefWidth="140" promptText="Filter by CGPA"/>
+
+        <ProgressIndicator fx:id="loadingIndicator" prefWidth="18" prefHeight="18"/>
+        <Label fx:id="countLabel" text="Loading students..." style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+    </HBox>
+
+    <!-- Table Section -->
+    <TableView fx:id="studentsTable" VBox.vgrow="ALWAYS" prefHeight="420">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colName" text="Full Name" prefWidth="160"/>
+            <TableColumn fx:id="colRoll" text="Roll Number" prefWidth="100"/>
+            <TableColumn fx:id="colEmail" text="Institutional Email" prefWidth="180"/>
+            <TableColumn fx:id="colBranch" text="Department / Branch" prefWidth="170"/>
+            <TableColumn fx:id="colCgpa" text="CGPA" prefWidth="65"/>
+            <TableColumn fx:id="colGradYear" text="Grad Year" prefWidth="80"/>
+            <TableColumn fx:id="colPhone" text="Phone Number" prefWidth="110"/>
+            <TableColumn fx:id="colStatus" text="Placement Status" prefWidth="130"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>

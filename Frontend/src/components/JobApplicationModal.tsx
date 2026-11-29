@@ -372,54 +372,84 @@ export const JobApplicationModal: React.FC<JobApplicationModalProps> = ({
           {/* "Applying As" Logged-in Student Section */}
           <div>
             <h6 className="fw-bold text-dark mb-2">👤 Candidate Verification</h6>
-            <div
-              className="p-3 rounded-3 border border-2 border-dark"
-              style={{
-                backgroundColor: '#F1F5F9',
-                boxShadow: '3px 3px 0px #1E293B'
-              }}
-            >
-              <div className="d-flex align-items-center gap-3">
-                <div
-                  className="rounded-circle bg-warning border border-2 border-dark d-flex align-items-center justify-content-center fw-bold"
-                  style={{
-                    width: '42px',
-                    height: '42px',
-                    fontSize: '1.2rem',
-                    flexShrink: 0
-                  }}
-                >
-                  🎓
+            {!student.studentId || student.studentId === 0 ? (
+              <div
+                className="p-3 rounded-3 border border-2 border-dark d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3"
+                style={{ backgroundColor: '#FEF3C7', boxShadow: '3px 3px 0px #1E293B' }}
+              >
+                <div>
+                  <div className="fw-bold text-dark">🔐 Student Authentication Required</div>
+                  <small className="text-secondary">
+                    Please log in to your NEXUS student account to verify your academic eligibility and submit an application for this placement opportunity.
+                  </small>
                 </div>
-                <div style={{ minWidth: 0, flex: 1 }}>
-                  <div className="fw-bolder text-dark mb-1" style={{ fontSize: '0.95rem' }}>
-                    Applying as: {student.name || 'Enrolled Student'}
+                <a
+                  href="/login"
+                  className="nexus-btn-primary py-2 px-3 small text-decoration-none text-center flex-shrink-0"
+                >
+                  Log In to Apply ↗
+                </a>
+              </div>
+            ) : student.role === 'ADMIN' ? (
+              <div
+                className="p-3 rounded-3 border border-2 border-dark"
+                style={{ backgroundColor: '#FEE2E2', boxShadow: '3px 3px 0px #1E293B' }}
+              >
+                <div className="fw-bold text-danger">⚠️ Administrative Account Active</div>
+                <small className="text-dark">
+                  Logged in as Administrator ({student.name}). Job applications can only be submitted by verified student accounts.
+                </small>
+              </div>
+            ) : (
+              <div
+                className="p-3 rounded-3 border border-2 border-dark"
+                style={{
+                  backgroundColor: '#F1F5F9',
+                  boxShadow: '3px 3px 0px #1E293B'
+                }}
+              >
+                <div className="d-flex align-items-center gap-3">
+                  <div
+                    className="rounded-circle bg-warning border border-2 border-dark d-flex align-items-center justify-content-center fw-bold"
+                    style={{
+                      width: '42px',
+                      height: '42px',
+                      fontSize: '1.2rem',
+                      flexShrink: 0
+                    }}
+                  >
+                    🎓
                   </div>
-                  <div className="text-muted small d-flex flex-wrap gap-2">
-                    {student.rollNumber && (
-                      <span>
-                        <strong>Roll No:</strong> {student.rollNumber}
-                      </span>
-                    )}
-                    {student.branch && (
-                      <span>
-                        • <strong>Branch:</strong> {student.branch}
-                      </span>
-                    )}
-                    {student.cgpa !== undefined && (
-                      <span>
-                        • <strong>CGPA:</strong> {student.cgpa}
-                      </span>
-                    )}
-                    {student.email && (
-                      <span>
-                        • <strong>Email:</strong> {student.email}
-                      </span>
-                    )}
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div className="fw-bolder text-dark mb-1" style={{ fontSize: '0.95rem' }}>
+                      Applying as: {student.name || 'Enrolled Student'}
+                    </div>
+                    <div className="text-muted small d-flex flex-wrap gap-2">
+                      {student.rollNumber && (
+                        <span>
+                          <strong>Roll No:</strong> {student.rollNumber}
+                        </span>
+                      )}
+                      {student.branch && (
+                        <span>
+                          • <strong>Branch:</strong> {student.branch}
+                        </span>
+                      )}
+                      {student.cgpa !== undefined && (
+                        <span>
+                          • <strong>CGPA:</strong> {student.cgpa}
+                        </span>
+                      )}
+                      {student.email && (
+                        <span>
+                          • <strong>Email:</strong> {student.email}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
 
@@ -443,7 +473,13 @@ export const JobApplicationModal: React.FC<JobApplicationModalProps> = ({
           <button
             type="button"
             className="nexus-btn-primary px-4 py-2 d-flex align-items-center gap-2"
-            disabled={isApplying || feedback?.type === 'success'}
+            disabled={
+              isApplying ||
+              feedback?.type === 'success' ||
+              !student.studentId ||
+              student.studentId === 0 ||
+              student.role === 'ADMIN'
+            }
             onClick={() => onApply(job)}
           >
             {isApplying ? (
@@ -457,6 +493,10 @@ export const JobApplicationModal: React.FC<JobApplicationModalProps> = ({
               </>
             ) : feedback?.type === 'success' ? (
               <span>✓ Applied</span>
+            ) : !student.studentId || student.studentId === 0 ? (
+              <span>Sign In to Apply</span>
+            ) : student.role === 'ADMIN' ? (
+              <span>Admin Account</span>
             ) : (
               <span>Submit Application 🚀</span>
             )}

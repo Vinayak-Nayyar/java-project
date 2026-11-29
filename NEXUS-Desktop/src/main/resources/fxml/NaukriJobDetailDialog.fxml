@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" style="-fx-background-color: #FFFFFF;" prefWidth="540"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.nexus.desktop.controller.NaukriJobDetailDialogController"
+      stylesheets="@../css/main.css, @../css/forms.css, @../css/components.css">
+
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <!-- Header -->
+    <VBox spacing="4">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="LIVE MARKET OPENING" styleClass="badge-pill-yellow" style="-fx-text-fill: #713F12;"/>
+        </HBox>
+        <Label fx:id="titleLabel" text="Job Designation" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;"/>
+        <Label fx:id="companyLabel" text="Organization Name" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #334155;"/>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Quick Attributes Grid -->
+    <GridPane hgap="12" vgap="8" style="-fx-background-color: #F8FAFC; -fx-padding: 12; -fx-background-radius: 8;">
+        <Label text="Location:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: 600;"/>
+        <Label fx:id="locationLabel" text="..." GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Salary Package:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: 600;"/>
+        <Label fx:id="salaryLabel" text="..." GridPane.rowIndex="1" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #10B981;"/>
+
+        <Label text="Experience Required:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: 600;"/>
+        <Label fx:id="experienceLabel" text="..." GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Role Category:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: 600;"/>
+        <Label fx:id="categoryLabel" text="..." GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Key Skills -->
+    <VBox spacing="6">
+        <Label text="Required Key Technical Skills" style="-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #0F4A37;"/>
+        <FlowPane fx:id="skillsPane" hgap="6" vgap="6"/>
+    </VBox>
+
+    <!-- External Link Notice Strip -->
+    <HBox fx:id="externalNoticeBox" spacing="8" alignment="CENTER_LEFT" style="-fx-background-color: #FEF3C7; -fx-padding: 10 14 10 14; -fx-background-radius: 6;">
+        <Label text="ℹ️" style="-fx-font-size: 14px;"/>
+        <Label fx:id="externalNoticeText" text="An application link is not available for this listing. This opening was compiled from public market listings."
+               style="-fx-font-size: 11px; -fx-text-fill: #92400E;" wrapText="true" HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <!-- Action Buttons -->
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button text="Close" onAction="#handleClose" styleClass="btn-secondary"/>
+        <Button fx:id="applyExternalButton" text="Apply on Company Site ↗" onAction="#handleApplyExternal" styleClass="btn-primary"/>
+    </HBox>
+</VBox>

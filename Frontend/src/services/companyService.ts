@@ -1,6 +1,5 @@
 import { api, ApiError } from './api';
 import { Company } from '../types/Company';
-import { MOCK_COMPANIES } from './mockData';
 
 export const companyService = {
   /**
@@ -8,32 +7,21 @@ export const companyService = {
    * If backend is offline, falls back gracefully to default initial dataset.
    */
   async getCompanies(): Promise<Company[]> {
-    try {
-      const data = await api.get<Company[] | { status: string; companies: Company[] }>('/companies');
-      if (Array.isArray(data)) {
-        return data;
-      }
-      if (data && 'companies' in data && Array.isArray(data.companies)) {
-        return data.companies;
-      }
-      return [];
-    } catch (err) {
-      console.warn('[companyService] Backend unavailable, utilizing cached mock company list:', err);
-      return MOCK_COMPANIES;
+    const data = await api.get<Company[] | { status: string; companies: Company[] }>('/companies');
+    if (Array.isArray(data)) {
+      return data;
     }
+    if (data && 'companies' in data && Array.isArray(data.companies)) {
+      return data.companies;
+    }
+    return [];
   },
 
   /**
    * Retrieves a single company by ID.
    */
   async getCompanyById(id: number): Promise<Company> {
-    try {
-      return await api.get<Company>(`/companies/${id}`);
-    } catch (err) {
-      const match = MOCK_COMPANIES.find((c) => c.id === id);
-      if (match) return match;
-      throw err;
-    }
+    return await api.get<Company>(`/companies/${id}`);
   },
 
   /**

@@ -23,7 +23,6 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "*")
 public class JobController {
 
     private final JobService jobService;
@@ -152,11 +151,12 @@ public class JobController {
     @PostMapping("/jobs/{id}/apply")
     public ResponseEntity<Map<String, Object>> applyForJob(
             @PathVariable int id,
-            @RequestBody(required = false) Map<String, Object> body) {
+            @RequestBody(required = false) Map<String, Object> body,
+            jakarta.servlet.http.HttpServletRequest httpRequest) {
         Map<String, Object> req = body != null ? new LinkedHashMap<>(body) : new LinkedHashMap<>();
         req.put("jobId", id);
         ApplicationController appController = new ApplicationController();
-        return appController.applyJob(req);
+        return appController.applyJob(req, httpRequest);
     }
 
     /**

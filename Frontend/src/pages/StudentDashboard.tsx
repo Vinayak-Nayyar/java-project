@@ -1,38 +1,35 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { MOCK_APPLICATIONS, MOCK_JOBS } from '../services/mockData';
 import { applicationService } from '../services/applicationService';
 import { jobService } from '../services/jobService';
 import { Application } from '../types/Application';
 import { Job } from '../types/Job';
 import { StatCard } from '../components/StatCard';
-import { useAuth, DEFAULT_MOCK_STUDENT } from '../context/AuthContext';
+import { useAuth, GUEST_STUDENT } from '../context/AuthContext';
 import { CareerIntelligenceSection } from '../components/career-intelligence/CareerIntelligenceSection';
 
 export const StudentDashboard: React.FC = () => {
   const { user } = useAuth();
   // Authoritative student profile: uses active logged-in user if STUDENT, else default
-  const currentStudent = (user && user.role === 'STUDENT') ? user : DEFAULT_MOCK_STUDENT;
+  const currentStudent = (user && user.role === 'STUDENT') ? user : GUEST_STUDENT;
 
-  const [studentApplications, setStudentApplications] = useState<Application[]>(() =>
-    MOCK_APPLICATIONS.filter((app) => app.studentId === currentStudent.id || app.studentId === 1)
-  );
-  const [availableJobs, setAvailableJobs] = useState<Job[]>(MOCK_JOBS);
+  const [studentApplications, setStudentApplications] = useState<Application[]>([]);
+  const [availableJobs, setAvailableJobs] = useState<Job[]>([]);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
-    const studentId = currentStudent.id || 3;
-    applicationService.getStudentApplications(studentId).then((apps) => {
-      if (apps && apps.length > 0) {
-        setStudentApplications(apps);
-      }
-    });
+    const studentId = currentStudent.studentId ?? 0;
+    if (!studentId) return;
+    applicationService
+      .getStudentApplications(studentId)
+      .then((apps) => setStudentApplications(apps || []))
+      .catch((e) => setLoadError(e?.message || 'Could not load your applications.'));
 
-    jobService.getJobs().then((jobs) => {
-      if (jobs && jobs.length > 0) {
-        setAvailableJobs(jobs);
-      }
-    });
-  }, [currentStudent.id]);
+    jobService
+      .getEligibleJobs(studentId)
+      .then((jobs) => setAvailableJobs(jobs || []))
+      .catch((e) => setLoadError(e?.message || 'Could not load jobs.'));
+  }, [currentStudent.studentId]);
 
   const recentJobs = availableJobs.slice(0, 3);
 
@@ -51,6 +48,7 @@ export const StudentDashboard: React.FC = () => {
 
   return (
     <div className="container py-4">
+      {loadError && <div className="alert alert-danger border-2 border-dark rounded-3 small">{loadError}</div>}
       {/* WELCOME SECTION */}
       <div
         className="p-4 p-md-5 rounded-4 border border-2 border-dark mb-4 text-white"
@@ -96,7 +94,7 @@ export const StudentDashboard: React.FC = () => {
       <div className="row mb-4">
         <StatCard
           title="Available Openings"
-          value={MOCK_JOBS.length}
+          value={availableJobs.length}
           subtitle="Active campus recruitments"
           variant="yellow"
           icon="💼"

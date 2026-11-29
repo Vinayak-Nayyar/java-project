@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.nexus.desktop.controller.BackupController"
+      stylesheets="@styles.css">
+
+    <padding>
+        <Insets top="24" right="28" bottom="24" left="28"/>
+    </padding>
+
+    <!-- Header Section -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Binary Data Backup &amp; Integrity Verification" styleClass="page-title"/>
+            <Label text="Application-level binary object serialization using java.io.Serializable and Object Streams."
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="💾 Create Binary Snapshot" onAction="#handleCreateBackup" styleClass="btn-primary"/>
+            <Button text="🔍 Inspect &amp; Verify Snapshot" onAction="#handleInspectBackup" styleClass="btn-secondary"/>
+        </HBox>
+    </HBox>
+
+    <!-- Notice Banner -->
+    <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #FEF3C7; -fx-padding: 12 16 12 16; -fx-background-radius: 8px; -fx-border-color: #FCD34D; -fx-border-radius: 8px;">
+        <Label text="ℹ️" style="-fx-font-size: 18px;"/>
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
+            <Label text="Application Snapshot Notice" style="-fx-font-weight: bold; -fx-text-fill: #92400E;"/>
+            <Label text="A Java serialized snapshot is an application-level snapshot of current entity models with SHA-256 verification. It is not a raw MySQL dump and does not perform destructive live restoration."
+                   style="-fx-font-size: 11px; -fx-text-fill: #78350F;" wrapText="true"/>
+        </VBox>
+    </HBox>
+
+    <!-- Log Console Card -->
+    <VBox spacing="10" styleClass="card" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Serialization Execution Console" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F4A37;" HBox.hgrow="ALWAYS"/>
+            <HBox spacing="8" alignment="CENTER_RIGHT">
+                <ProgressIndicator fx:id="progressIndicator" prefWidth="16" prefHeight="16"/>
+                <Label fx:id="statusLabel" text="Idle" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+            </HBox>
+        </HBox>
+
+        <TextArea fx:id="logArea" editable="false" VBox.vgrow="ALWAYS" prefHeight="320"
+                  style="-fx-font-family: 'Consolas', 'Courier New', monospace; -fx-font-size: 12px;"/>
+    </VBox>
+</VBox>

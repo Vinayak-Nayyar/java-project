@@ -90,6 +90,14 @@ export const Navbar: React.FC = () => {
             </li>
             <li className="nav-item">
               <Link
+                to="/live-jobs"
+                className={`nav-link fw-semibold px-2 ${isActive('/live-jobs') ? 'text-success fw-bold' : 'text-dark'}`}
+              >
+                🌐 Live Jobs
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link
                 to="/student/jobs"
                 className={`nav-link fw-semibold px-2 ${isActive('/student/jobs') ? 'text-success fw-bold' : 'text-dark'}`}
               >
